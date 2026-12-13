@@ -1,0 +1,43 @@
+# Raw datasets — never commit
+*.zip
+ml-latest-small/
+ml-25m/
+data/raw/
+data/*.csv
+!data/dataset_info.md
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+
+# Java build artifacts
+*.class
+*.jar
+!mapreduce/lib/*.jar
+
+# Hadoop / Hive local state
+*.log
+logs/
+metastore_db/
+derby.log
+.hive_history
+scratch/
+
+# Temporary files
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db
+nohup.out
+
+# Credentials / secrets
+.env
+*.pem
+credentials*
+
+# IDE
+.vscode/
+.idea/
