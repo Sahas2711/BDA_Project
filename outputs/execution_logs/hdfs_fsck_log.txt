@@ -1,0 +1,142 @@
+===== 1. HDFS pre-checks =====
+Configured Capacity: 1081101176832 (1006.85 GB)
+Present Capacity: 1010059949010 (940.69 GB)
+DFS Remaining: 1010054914048 (940.69 GB)
+DFS Used: 5034962 (4.80 MB)
+DFS Used%: 0.00%
+Replicated Blocks:
+	Under replicated blocks: 0
+	Blocks with corrupt replicas: 0
+	Missing blocks: 0
+	Missing blocks (with replication factor 1): 0
+	Low redundancy blocks with highest priority to recover: 0
+	Pending deletion blocks: 0
+Erasure Coded Block Groups: 
+	Low redundancy block groups: 0
+	Block groups with corrupt internal blocks: 0
+	Missing block groups: 0
+	Low redundancy blocks with highest priority to recover: 0
+	Pending deletion blocks: 0
+
+-------------------------------------------------
+Live datanodes (1):
+
+Name: 127.0.0.1:9866 (localhost)
+Hostname: Sahas.localdomain
+Decommission Status : Normal
+Configured Capacity: 1081101176832 (1006.85 GB)
+DFS Used: 5034962 (4.80 MB)
+Non DFS Used: 16048872494 (14.95 GB)
+DFS Remaining: 1010054914048 (940.69 GB)
+DFS Used%: 0.00%
+DFS Remaining%: 93.43%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 0
+Last contact: Thu Dec 03 07:40:59 UTC 2026
+Last Block Report: Thu Dec 03 07:38:36 UTC 2026
+Num of Blocks: 4
+
+
+configured dfs.blocksize: 134217728
+Found 1 items
+-rw-r--r--   1 sahas supergroup      2.4 M 2026-12-03 07:41 /user/p4/default_block/ratings.csv
+--- fsck default_block ---
+Connecting to namenode via http://localhost:9870/fsck?ugi=sahas&files=1&blocks=1&locations=1&path=%2Fuser%2Fp4%2Fdefault_block%2Fratings.csv
+FSCK started by sahas (auth:SIMPLE) from /127.0.0.1 for path /user/p4/default_block/ratings.csv at Thu Dec 03 07:41:11 UTC 2026
+
+/user/p4/default_block/ratings.csv 2483723 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-1305975702-127.0.1.1-1796225058355:blk_1073741829_1005 len=2483723 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-b28bb366-66ca-4e40-a485-df565389e86d,DISK]]
+
+
+Status: HEALTHY
+ Number of data-nodes:	1
+ Number of racks:		1
+ Total dirs:			0
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	2483723 B
+ Total files:	1
+ Total blocks (validated):	1 (avg. block size 2483723 B)
+ Minimally replicated blocks:	1 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	0 (0.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	1
+ Average block replication:	1.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		0 (0.0 %)
+ Blocks queued for replication:	0
+
+Erasure Coded Block Groups:
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Minimally erasure-coded block groups:	0
+ Over-erasure-coded block groups:	0
+ Under-erasure-coded block groups:	0
+ Unsatisfactory placement block groups:	0
+ Average block group size:	0.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0
+ Blocks queued for replication:	0
+FSCK ended at Thu Dec 03 07:41:11 UTC 2026 in 11 milliseconds
+
+
+The filesystem under path '/user/p4/default_block/ratings.csv' is HEALTHY
+Found 1 items
+-rw-r--r--   1 sahas supergroup      2.4 M 2026-12-03 07:41 /user/p4/small_block/ratings.csv
+--- fsck small_block ---
+Connecting to namenode via http://localhost:9870/fsck?ugi=sahas&files=1&blocks=1&locations=1&path=%2Fuser%2Fp4%2Fsmall_block%2Fratings.csv
+FSCK started by sahas (auth:SIMPLE) from /127.0.0.1 for path /user/p4/small_block/ratings.csv at Thu Dec 03 07:41:17 UTC 2026
+
+/user/p4/small_block/ratings.csv 2483723 bytes, replicated: replication=1, 3 block(s):  OK
+0. BP-1305975702-127.0.1.1-1796225058355:blk_1073741830_1006 len=1048576 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-b28bb366-66ca-4e40-a485-df565389e86d,DISK]]
+1. BP-1305975702-127.0.1.1-1796225058355:blk_1073741831_1007 len=1048576 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-b28bb366-66ca-4e40-a485-df565389e86d,DISK]]
+2. BP-1305975702-127.0.1.1-1796225058355:blk_1073741832_1008 len=386571 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-b28bb366-66ca-4e40-a485-df565389e86d,DISK]]
+
+
+Status: HEALTHY
+ Number of data-nodes:	1
+ Number of racks:		1
+ Total dirs:			0
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	2483723 B
+ Total files:	1
+ Total blocks (validated):	3 (avg. block size 827907 B)
+ Minimally replicated blocks:	3 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	0 (0.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	1
+ Average block replication:	1.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		0 (0.0 %)
+ Blocks queued for replication:	0
+
+Erasure Coded Block Groups:
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Minimally erasure-coded block groups:	0
+ Over-erasure-coded block groups:	0
+ Under-erasure-coded block groups:	0
+ Unsatisfactory placement block groups:	0
+ Average block group size:	0.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0
+ Blocks queued for replication:	0
+FSCK ended at Thu Dec 03 07:41:17 UTC 2026 in 7 milliseconds
+
+
+The filesystem under path '/user/p4/small_block/ratings.csv' is HEALTHY

@@ -1,0 +1,19 @@
+{
+  "default_block": {
+    "block_size_bytes": 134217728,
+    "block_size": "128MB",
+    "hdfs_blocks": 1,
+    "launched_maps": 1,
+    "elapsed_ms": 51720,
+    "input": "/user/p4/default_block"
+  },
+  "small_block": {
+    "block_size_bytes": 1048576,
+    "block_size": "1MB",
+    "hdfs_blocks": 3,
+    "launched_maps": 3,
+    "elapsed_ms": 93154,
+    "input": "/user/p4/small_block"
+  },
+  "note": "Same 2,483,723-byte ratings.csv; only dfs.blocksize at upload differed. maps should track HDFS block count."
+}
