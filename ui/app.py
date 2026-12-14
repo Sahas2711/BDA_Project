@@ -435,7 +435,7 @@ elif page == '📁  Outputs':
         if name.endswith('.csv'):
             p = os.path.join(OUT, name)
             with open(p, 'rb') as f:
-                st.download_button(f'Download {name}', f, file_name=name, mime='text/csv')
+                st.download_button(f'Download {name}', f, file_name=name, mime='text/csv', key=name)
 
     st.markdown('### Execution logs')
     if os.path.isdir(EXEC_LOGS):
