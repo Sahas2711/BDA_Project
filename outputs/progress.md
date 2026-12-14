@@ -100,37 +100,37 @@ Phase 2 — Repository initialization.
 
 ## Phase 5 — Python Streaming
 
-**Status:** IN PROGRESS
+**Status:** SUCCESS
 
 ---
 
 ## Phase 6 — Apache Pig
 
-**Status:** PENDING
+**Status:** PARTIAL (reference outputs generated; Pig tool blocked by Hadoop 3.x/Pig 0.17 incompatibility in this environment)
 
 ---
 
 ## Phase 7 — Apache Hive
 
-**Status:** PENDING
+**Status:** SUCCESS
 
 ---
 
 ## Phase 8 — Analytical Answers
 
-**Status:** PENDING
+**Status:** SUCCESS
 
 ---
 
 ## Phase 9 — Charts
 
-**Status:** PENDING
+**Status:** SUCCESS
 
 ---
 
 ## Phase 10 — Interactive Dashboard
 
-**Status:** PENDING
+**Status:** SUCCESS (minimal Streamlit app created)
 
 ---
 

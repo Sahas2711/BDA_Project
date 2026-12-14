@@ -14,12 +14,16 @@ fi
 
 # Ensure Hive has the commons-collections jar required by the metastore.
 if [ ! -f /tmp/p4-hive/lib/commons-collections-3.2.2.jar ]; then
+    if [ ! -f /tmp/commons-collections-3.2.2.jar ]; then
+        curl -sL -o /tmp/commons-collections-3.2.2.jar https://repo1.maven.org/maven2/commons-collections/commons-collections/3.2.2/commons-collections-3.2.2.jar || true
+    fi
     cp /tmp/commons-collections-3.2.2.jar /tmp/p4-hive/lib/ 2>/dev/null || true
 fi
 
 # Hive local-mode jobs need more heap than the 256 MB default.
 export HADOOP_HEAPSIZE=2048
-export HIVE_OPTS="${HIVE_OPTS:-} -Xmx2048m"
+# Do not put JVM flags in HIVE_OPTS; Hive passes HIVE_OPTS as CLI args.
+export HIVE_OPTS="${HIVE_OPTS:-}"
 
 LOG_DIR="$P4_ROOT/outputs/execution_logs"
 mkdir -p "$LOG_DIR" "$P4_ROOT/outputs"
@@ -40,7 +44,7 @@ run_hql 05_decade_trends.hql
 run_hql 06_validation_queries.hql
 
 # Export partition summary
-p4_hive -e "USE movielens; SELECT rating_year, COUNT(*), AVG(rating) FROM ratings_partitioned GROUP BY rating_year ORDER BY rating_year;" 2>/dev/null > /tmp/p4_hive_partition.tsv
+p4_hive -e "SET hive.exec.mode.local.auto=true; SET mapreduce.framework.name=local; USE movielens; SELECT rating_year, COUNT(*), AVG(rating) FROM ratings_partitioned GROUP BY rating_year ORDER BY rating_year;" 2>/dev/null > /tmp/p4_hive_partition.tsv
 python3 - "$P4_ROOT" <<'PY'
 import csv, sys
 root = sys.argv[1]
@@ -55,7 +59,7 @@ with open('/tmp/p4_hive_partition.tsv') as f, open(root + '/outputs/hive_partiti
 PY
 
 # Export top movie per decade
-p4_hive -e "USE movielens; SELECT decade, movieId, title, release_year, num_ratings, avg_rating FROM hive_top_movie_per_decade ORDER BY decade;" 2>/dev/null > /tmp/p4_hive_top.tsv
+p4_hive -e "SET hive.exec.mode.local.auto=true; SET mapreduce.framework.name=local; USE movielens; SELECT decade, movieId, title, release_year, num_ratings, avg_rating FROM hive_top_movie_per_decade ORDER BY decade;" 2>/dev/null > /tmp/p4_hive_top.tsv
 python3 - "$P4_ROOT" <<'PY'
 import csv, sys
 root = sys.argv[1]
@@ -70,7 +74,7 @@ with open('/tmp/p4_hive_top.tsv') as f, open(root + '/outputs/hive_top_movie_per
 PY
 
 # Export decade trends
-p4_hive -e "USE movielens; SELECT decade, num_ratings, avg_rating, num_movies FROM hive_decade_trends ORDER BY decade;" 2>/dev/null > /tmp/p4_hive_decade.tsv
+p4_hive -e "SET hive.exec.mode.local.auto=true; SET mapreduce.framework.name=local; USE movielens; SELECT decade, num_ratings, avg_rating, num_movies FROM hive_decade_trends ORDER BY decade;" 2>/dev/null > /tmp/p4_hive_decade.tsv
 python3 - "$P4_ROOT" <<'PY'
 import csv, sys
 root = sys.argv[1]

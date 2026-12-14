@@ -1,0 +1,21 @@
+movieId,title,rating_count,rating_sum,avg_rating
+356,Forrest Gump (1994),329,1370.0,4.164133738601824
+318,"Shawshank Redemption, The (1994)",317,1404.0,4.429022082018927
+296,Pulp Fiction (1994),307,1288.5,4.197068403908795
+593,"Silence of the Lambs, The (1991)",279,1161.0,4.161290322580645
+2571,"Matrix, The (1999)",278,1165.5,4.192446043165468
+260,Star Wars: Episode IV - A New Hope (1977),251,1062.0,4.231075697211155
+480,Jurassic Park (1993),238,892.5,3.75
+110,Braveheart (1995),237,955.5,4.031645569620253
+589,Terminator 2: Judgment Day (1991),224,889.5,3.970982142857143
+527,Schindler's List (1993),220,929.5,4.225
+2959,Fight Club (1999),218,931.5,4.272935779816514
+1,Toy Story (1995),215,843.0,3.9209302325581397
+1196,Star Wars: Episode V - The Empire Strikes Back (1980),211,889.5,4.2156398104265405
+50,"Usual Suspects, The (1995)",204,864.5,4.237745098039215
+2858,American Beauty (1999),204,827.5,4.056372549019608
+47,Seven (a.k.a. Se7en) (1995),203,807.0,3.9753694581280787
+780,Independence Day (a.k.a. ID4) (1996),202,696.0,3.4455445544554455
+150,Apollo 13 (1995),201,773.0,3.845771144278607
+1198,Raiders of the Lost Ark (Indiana Jones and the Raiders of the Lost Ark) (1981),200,841.5,4.2075
+4993,"Lord of the Rings: The Fellowship of the Ring, The (2001)",198,813.0,4.106060606060606

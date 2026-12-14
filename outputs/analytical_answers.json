@@ -1,0 +1,427 @@
+{
+  "q1_top_10_movies_by_rating_count": [
+    [
+      356,
+      "Forrest Gump (1994)",
+      329,
+      4.1641
+    ],
+    [
+      318,
+      "Shawshank Redemption, The (1994)",
+      317,
+      4.429
+    ],
+    [
+      296,
+      "Pulp Fiction (1994)",
+      307,
+      4.1971
+    ],
+    [
+      593,
+      "Silence of the Lambs, The (1991)",
+      279,
+      4.1613
+    ],
+    [
+      2571,
+      "Matrix, The (1999)",
+      278,
+      4.1924
+    ],
+    [
+      260,
+      "Star Wars: Episode IV - A New Hope (1977)",
+      251,
+      4.2311
+    ],
+    [
+      480,
+      "Jurassic Park (1993)",
+      238,
+      3.75
+    ],
+    [
+      110,
+      "Braveheart (1995)",
+      237,
+      4.0316
+    ],
+    [
+      589,
+      "Terminator 2: Judgment Day (1991)",
+      224,
+      3.971
+    ],
+    [
+      527,
+      "Schindler's List (1993)",
+      220,
+      4.225
+    ]
+  ],
+  "q2_top_10_movies_by_avg_rating_min50": [
+    [
+      318,
+      "Shawshank Redemption, The (1994)",
+      317,
+      4.429
+    ],
+    [
+      858,
+      "Godfather, The (1972)",
+      192,
+      4.2891
+    ],
+    [
+      2959,
+      "Fight Club (1999)",
+      218,
+      4.2729
+    ],
+    [
+      1276,
+      "Cool Hand Luke (1967)",
+      57,
+      4.2719
+    ],
+    [
+      750,
+      "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb (1964)",
+      97,
+      4.268
+    ],
+    [
+      904,
+      "Rear Window (1954)",
+      84,
+      4.2619
+    ],
+    [
+      1221,
+      "Godfather: Part II, The (1974)",
+      129,
+      4.2597
+    ],
+    [
+      48516,
+      "Departed, The (2006)",
+      107,
+      4.2523
+    ],
+    [
+      1213,
+      "Goodfellas (1990)",
+      126,
+      4.25
+    ],
+    [
+      912,
+      "Casablanca (1942)",
+      100,
+      4.24
+    ]
+  ],
+  "q3_genre_stats": [
+    {
+      "genre": "Film-Noir",
+      "rating_count": 870,
+      "avg_rating": 3.9201,
+      "movie_count": 85
+    },
+    {
+      "genre": "War",
+      "rating_count": 4859,
+      "avg_rating": 3.8083,
+      "movie_count": 381
+    },
+    {
+      "genre": "Documentary",
+      "rating_count": 1219,
+      "avg_rating": 3.7978,
+      "movie_count": 438
+    },
+    {
+      "genre": "Crime",
+      "rating_count": 16681,
+      "avg_rating": 3.6583,
+      "movie_count": 1196
+    },
+    {
+      "genre": "Drama",
+      "rating_count": 41928,
+      "avg_rating": 3.6562,
+      "movie_count": 4349
+    },
+    {
+      "genre": "Mystery",
+      "rating_count": 7674,
+      "avg_rating": 3.6325,
+      "movie_count": 573
+    },
+    {
+      "genre": "Animation",
+      "rating_count": 6988,
+      "avg_rating": 3.6299,
+      "movie_count": 610
+    },
+    {
+      "genre": "IMAX",
+      "rating_count": 4145,
+      "avg_rating": 3.6183,
+      "movie_count": 158
+    },
+    {
+      "genre": "Western",
+      "rating_count": 1930,
+      "avg_rating": 3.5839,
+      "movie_count": 167
+    },
+    {
+      "genre": "Musical",
+      "rating_count": 4138,
+      "avg_rating": 3.5637,
+      "movie_count": 333
+    },
+    {
+      "genre": "Adventure",
+      "rating_count": 24161,
+      "avg_rating": 3.5086,
+      "movie_count": 1262
+    },
+    {
+      "genre": "Romance",
+      "rating_count": 18124,
+      "avg_rating": 3.5065,
+      "movie_count": 1591
+    },
+    {
+      "genre": "Thriller",
+      "rating_count": 26452,
+      "avg_rating": 3.4937,
+      "movie_count": 1889
+    },
+    {
+      "genre": "Fantasy",
+      "rating_count": 11834,
+      "avg_rating": 3.491,
+      "movie_count": 778
+    },
+    {
+      "genre": "(no genres listed)",
+      "rating_count": 47,
+      "avg_rating": 3.4894,
+      "movie_count": 34
+    },
+    {
+      "genre": "Sci-Fi",
+      "rating_count": 17243,
+      "avg_rating": 3.4557,
+      "movie_count": 980
+    },
+    {
+      "genre": "Action",
+      "rating_count": 30635,
+      "avg_rating": 3.448,
+      "movie_count": 1828
+    },
+    {
+      "genre": "Children",
+      "rating_count": 9208,
+      "avg_rating": 3.413,
+      "movie_count": 664
+    },
+    {
+      "genre": "Comedy",
+      "rating_count": 39053,
+      "avg_rating": 3.3847,
+      "movie_count": 3753
+    },
+    {
+      "genre": "Horror",
+      "rating_count": 7291,
+      "avg_rating": 3.2582,
+      "movie_count": 977
+    }
+  ],
+  "q4_ratings_by_year": [
+    {
+      "year": 1996,
+      "num_ratings": 6040,
+      "avg_rating": 3.5359
+    },
+    {
+      "year": 1997,
+      "num_ratings": 1916,
+      "avg_rating": 3.7276
+    },
+    {
+      "year": 1998,
+      "num_ratings": 507,
+      "avg_rating": 3.4359
+    },
+    {
+      "year": 1999,
+      "num_ratings": 2439,
+      "avg_rating": 3.7724
+    },
+    {
+      "year": 2000,
+      "num_ratings": 10061,
+      "avg_rating": 3.3925
+    },
+    {
+      "year": 2001,
+      "num_ratings": 3922,
+      "avg_rating": 3.5122
+    },
+    {
+      "year": 2002,
+      "num_ratings": 3478,
+      "avg_rating": 3.607
+    },
+    {
+      "year": 2003,
+      "num_ratings": 4014,
+      "avg_rating": 3.4994
+    },
+    {
+      "year": 2004,
+      "num_ratings": 3279,
+      "avg_rating": 3.5061
+    },
+    {
+      "year": 2005,
+      "num_ratings": 5813,
+      "avg_rating": 3.4315
+    },
+    {
+      "year": 2006,
+      "num_ratings": 4059,
+      "avg_rating": 3.4879
+    },
+    {
+      "year": 2007,
+      "num_ratings": 7114,
+      "avg_rating": 3.309
+    },
+    {
+      "year": 2008,
+      "num_ratings": 4351,
+      "avg_rating": 3.6567
+    },
+    {
+      "year": 2009,
+      "num_ratings": 4158,
+      "avg_rating": 3.3925
+    },
+    {
+      "year": 2010,
+      "num_ratings": 2301,
+      "avg_rating": 3.4635
+    },
+    {
+      "year": 2011,
+      "num_ratings": 1690,
+      "avg_rating": 3.784
+    },
+    {
+      "year": 2012,
+      "num_ratings": 4656,
+      "avg_rating": 3.6413
+    },
+    {
+      "year": 2013,
+      "num_ratings": 1664,
+      "avg_rating": 3.8774
+    },
+    {
+      "year": 2014,
+      "num_ratings": 1439,
+      "avg_rating": 3.5108
+    },
+    {
+      "year": 2015,
+      "num_ratings": 6616,
+      "avg_rating": 3.5138
+    },
+    {
+      "year": 2016,
+      "num_ratings": 6703,
+      "avg_rating": 3.6863
+    },
+    {
+      "year": 2017,
+      "num_ratings": 8198,
+      "avg_rating": 3.3488
+    },
+    {
+      "year": 2018,
+      "num_ratings": 6418,
+      "avg_rating": 3.3891
+    }
+  ],
+  "q5_dataset_summary": {
+    "num_ratings": 100836,
+    "num_users": 610,
+    "num_movies": 9742,
+    "num_movies_rated": 9724,
+    "rating_range": [
+      0.5,
+      5.0
+    ]
+  },
+  "q6_top_cooccurrence_pairs": [
+    {
+      "movieA": "318",
+      "movieB": "356",
+      "count": 168
+    },
+    {
+      "movieA": "296",
+      "movieB": "318",
+      "count": 158
+    },
+    {
+      "movieA": "296",
+      "movieB": "593",
+      "count": 152
+    },
+    {
+      "movieA": "260",
+      "movieB": "1196",
+      "count": 144
+    },
+    {
+      "movieA": "318",
+      "movieB": "593",
+      "count": 140
+    },
+    {
+      "movieA": "296",
+      "movieB": "356",
+      "count": 136
+    },
+    {
+      "movieA": "318",
+      "movieB": "527",
+      "count": 129
+    },
+    {
+      "movieA": "356",
+      "movieB": "593",
+      "count": 128
+    },
+    {
+      "movieA": "296",
+      "movieB": "2571",
+      "count": 127
+    },
+    {
+      "movieA": "260",
+      "movieB": "1210",
+      "count": 126
+    }
+  ]
+}

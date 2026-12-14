@@ -1,5 +1,8 @@
 USE movielens;
 
+SET hive.exec.mode.local.auto=true;
+SET hive.exec.mode.local.auto.inputbytes.max=268435456;
+SET mapreduce.framework.name=local;
 SET hive.exec.dynamic.partition=true;
 SET hive.exec.dynamic.partition.mode=nonstrict;
 

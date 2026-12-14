@@ -1,3 +1,6 @@
+SET hive.exec.mode.local.auto=true;
+SET hive.exec.mode.local.auto.inputbytes.max=268435456;
+SET mapreduce.framework.name=local;
 USE movielens;
 
 DROP TABLE IF EXISTS ratings_staging;

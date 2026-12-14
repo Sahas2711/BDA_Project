@@ -1,3 +1,6 @@
+SET hive.exec.mode.local.auto=true;
+SET hive.exec.mode.local.auto.inputbytes.max=268435456;
+SET mapreduce.framework.name=local;
 USE movielens;
 
 SELECT 'ratings_staging_count' AS metric, COUNT(*) AS value FROM ratings_staging
