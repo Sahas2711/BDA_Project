@@ -34,7 +34,7 @@ NAV = {
 if 'page' not in st.session_state:
     st.session_state.page = '🏠 Dashboard Overview'
 
-@st.cache_data(show_spinner=False)
+@st.cache_data(show_spinner=False, ttl=300)
 def load_json(name):
     # Try a few candidate locations so the app works regardless of how it is launched.
     candidates = [os.path.join(OUT, name),
@@ -49,7 +49,7 @@ def load_json(name):
                 continue
     return None
 
-@st.cache_data(show_spinner=False)
+@st.cache_data(show_spinner=False, ttl=300)
 def load_csv(name):
     candidates = [os.path.join(OUT, name),
                   os.path.join(os.getcwd(), 'outputs', name),
