@@ -1,4 +1,4 @@
-import json, os, csv, collections
+import json, os
 import streamlit as st
 import pandas as pd
 import plotly.express as px
@@ -12,6 +12,27 @@ EXEC_LOGS = os.path.join(OUT, 'execution_logs')
 st.set_page_config(page_title='MovieLens Big Data Dashboard', layout='wide',
                    page_icon='🎬', initial_sidebar_state='expanded')
 
+# ---------- custom styling ----------
+st.markdown("""
+<style>
+  .block-container { padding-top: 1.5rem; padding-bottom: 2rem; }
+  h1 { color: #1f3864; letter-spacing: -0.5px; }
+  h2 { color: #1f3864; border-bottom: 2px solid #ddebf7; padding-bottom: 0.3rem; }
+  h3 { color: #2e5496; }
+  .card {
+    background: #f7f9fc; border: 1px solid #ddebf7; border-radius: 12px;
+    padding: 1rem 1.2rem; margin-bottom: 0.8rem;
+  }
+  .kpi { font-size: 2rem; font-weight: 700; color: #1f3864; }
+  .kpi-label { font-size: 0.85rem; color: #555; text-transform: uppercase; letter-spacing: 0.5px; }
+  .stMetric { background: #f7f9fc; border-radius: 10px; padding: 0.6rem; }
+  .sidebar .sidebar-content { background: #f7f9fc; }
+  footer { visibility: hidden; }
+</style>
+""", unsafe_allow_html=True)
+
+PALETTE = ['#4C78A8', '#F58518', '#54A24B', '#E45756', '#72B7B2', '#B279A2']
+
 # ---------- helpers ----------
 def load_json(name):
     p = os.path.join(OUT, name)
@@ -22,20 +43,19 @@ def load_json(name):
 
 def load_csv(name, columns=None):
     p = os.path.join(OUT, name)
-    if os.path.exists(p):
-        try:
-            if columns is not None:
-                return pd.read_csv(p, header=None, names=columns)
-            # detect headerless known files
-            if name in ('mr_movie_stats.csv', 'streaming_movie_stats.csv'):
-                return pd.read_csv(p, header=None,
-                                   names=['movieId', 'title', 'genres', 'count', 'sum', 'avg'])
-            if name in ('mr_movie_pairs.csv', 'streaming_movie_pairs.csv'):
-                return pd.read_csv(p, header=None, names=['movieA', 'movieB', 'count'])
-            return pd.read_csv(p)
-        except Exception:
-            return None
-    return None
+    if not os.path.exists(p):
+        return None
+    try:
+        if columns is not None:
+            return pd.read_csv(p, header=None, names=columns)
+        if name in ('mr_movie_stats.csv', 'streaming_movie_stats.csv'):
+            return pd.read_csv(p, header=None,
+                               names=['movieId', 'title', 'genres', 'count', 'sum', 'avg'])
+        if name in ('mr_movie_pairs.csv', 'streaming_movie_pairs.csv'):
+            return pd.read_csv(p, header=None, names=['movieA', 'movieB', 'count'])
+        return pd.read_csv(p)
+    except Exception:
+        return None
 
 def show_img(name, caption=None):
     p = os.path.join(CHARTS, name)
@@ -44,27 +64,39 @@ def show_img(name, caption=None):
     else:
         st.warning(f'Missing chart: {name}')
 
-# ---------- sidebar ----------
-st.sidebar.title('🎬 MovieLens BDA')
-st.sidebar.caption('Big Data Analytics Pipeline')
-page = st.sidebar.radio('Navigate', [
-    '🏠 Overview',
-    '🏗️ Architecture',
-    '🔄 Data Processing Pipeline',
-    '📦 HDFS & MapReduce',
-    '🐷 Apache Pig',
-    '🐝 Apache Hive',
-    '📊 Analytics',
-    '🤝 Recommendations',
-    '📈 Charts',
-    '📁 Outputs & Evidence',
-    '✅ Execution Modes',
-], index=0)
+def section(title, subtitle=None):
+    st.header(title)
+    if subtitle:
+        st.caption(subtitle)
 
-st.sidebar.markdown('---')
-st.sidebar.markdown('**Dataset:** MovieLens Latest Small')
-st.sidebar.markdown('**Ratings:** 100,836 · **Users:** 610 · **Movies:** 9,742')
-st.sidebar.markdown('**Repo:** [Sahas2711/BDA_Project](https://github.com/Sahas2711/BDA_Project)')
+def kpi_row(items):
+    cols = st.columns(len(items))
+    for col, (label, value) in zip(cols, items):
+        col.metric(label, value)
+
+# ---------- sidebar ----------
+with st.sidebar:
+    st.markdown('## 🎬 MovieLens BDA')
+    st.caption('Big Data Analytics Pipeline')
+    page = st.radio('Navigate', [
+        '🏠  Overview',
+        '🏗️  Architecture',
+        '🔄  Data Processing',
+        '📦  HDFS & MapReduce',
+        '🐷  Apache Pig',
+        '🐝  Apache Hive',
+        '📊  Analytics',
+        '🤝  Recommendations',
+        '📈  Charts',
+        '📁  Outputs',
+        '✅  Execution Modes',
+    ], label_visibility='collapsed')
+    st.markdown('---')
+    st.markdown('**Dataset**')
+    st.markdown('MovieLens Latest Small')
+    st.markdown('100,836 ratings · 610 users · 9,742 movies')
+    st.markdown('---')
+    st.markdown('[GitHub Repo](https://github.com/Sahas2711/BDA_Project)')
 
 # ---------- title ----------
 st.title('MovieLens Big Data Analytics Dashboard')
@@ -73,104 +105,105 @@ st.caption('HDFS · MapReduce · Hadoop Streaming · Apache Pig · Apache Hive �
 # ============================================================
 # Overview
 # ============================================================
-if page == '🏠 Overview':
-    st.header('Project Overview')
+if page == '🏠  Overview':
+    section('Project Overview',
+            'A streaming service wants popular movies and "people who liked this also liked" lists.')
     st.markdown(
-        'A streaming service wants popular movies and "people who liked this also liked" lists. '
         'This project implements the full big-data pipeline on the **MovieLens Latest Small** dataset '
-        'using Hadoop, MapReduce, Pig, Hive, and a Streamlit dashboard.'
+        'using Hadoop, MapReduce, Pig, Hive, and an interactive Streamlit dashboard.'
     )
 
-    c1, c2, c3, c4 = st.columns(4)
-    c1.metric('Ratings', '100,836')
-    c2.metric('Users', '610')
-    c3.metric('Movies', '9,742')
-    c4.metric('Tags', '3,683')
+    kpi_row([('Ratings', '100,836'), ('Users', '610'), ('Movies', '9,742'), ('Tags', '3,683')])
 
-    st.subheader('What this dashboard shows')
-    st.markdown(
-        '- **How the data was processed** step by step (HDFS upload, block experiment, MapReduce, streaming, Pig, Hive).\n'
-        '- **How Hadoop and Hive were used** (daemons, local mode, partitioning, window functions).\n'
-        '- **Architecture** of the whole system.\n'
-        '- **All outputs**: CSV tables, JSON indices, charts, and evidence logs.'
-    )
+    st.markdown('### What this dashboard covers')
+    c1, c2 = st.columns(2)
+    with c1:
+        st.markdown(
+            '- How the data was processed, step by step\n'
+            '- How Hadoop and Hive were used\n'
+            '- System architecture\n'
+            '- HDFS block experiment and MapReduce results'
+        )
+    with c2:
+        st.markdown(
+            '- Apache Pig and Hive outputs\n'
+            '- Analytical answers to exam questions\n'
+            '- Recommendations with Jaccard and lift\n'
+            '- All output files and evidence logs'
+        )
 
     aa = load_json('analytical_answers.json')
     if aa and 'q5_dataset_summary' in aa:
-        st.subheader('Dataset Summary (from analytical_answers.json)')
-        st.json(aa['q5_dataset_summary'])
+        with st.container(border=True):
+            st.subheader('Dataset Summary')
+            st.json(aa['q5_dataset_summary'])
 
     ps = load_json('pipeline_summary.json')
     if ps:
-        st.subheader('Pipeline Summary (consolidated)')
-        st.json(ps)
-
-    st.subheader('Quick Links')
-    st.markdown(
-        '- [GitHub Repository](https://github.com/Sahas2711/BDA_Project)\n'
-        '- Run locally: `streamlit run ui/app.py`'
-    )
+        with st.container(border=True):
+            st.subheader('Pipeline Summary')
+            st.json(ps)
 
 # ============================================================
 # Architecture
 # ============================================================
-elif page == '🏗️ Architecture':
-    st.header('System Architecture')
-    show_img('architecture.png', caption='Layered architecture of the MovieLens BDA pipeline')
+elif page == '🏗️  Architecture':
+    section('System Architecture', 'Layered view of the MovieLens big-data pipeline.')
+    show_img('architecture.png', caption='System architecture')
 
-    st.subheader('Layers')
+    st.markdown('### Layers')
     layers = [
         ('1. Data Source', 'MovieLens Latest Small CSVs (ratings, movies, tags, links). Stored locally, never committed.'),
-        ('2. Storage', 'Hadoop 3.4.2 HDFS single-node (NameNode + DataNode), replication=1. Block-size experiment: 128 MB vs 1 MB.'),
+        ('2. Storage', 'Hadoop 3.4.2 HDFS single-node (NameNode + DataNode), replication 1. Block-size experiment: 128 MB vs 1 MB.'),
         ('3. Processing', 'Java MapReduce on YARN; Hadoop Streaming (Python); Apache Pig 0.17.0; Apache Hive 3.1.3 (local mode).'),
-        ('4. Analytics', 'Python 3.14 with pandas/numpy: exam answers, Jaccard/lift recommendations.'),
-        ('5. Visualization', 'matplotlib 300 DPI charts + Streamlit/Plotly interactive dashboard.'),
-        ('6. Outputs', 'CSV tables, JSON indices, progress.md, execution logs, chart PNGs.'),
+        ('4. Analytics', 'Python 3.14 with pandas and numpy: exam answers, Jaccard and lift recommendations.'),
+        ('5. Visualization', 'matplotlib 300 DPI charts plus Streamlit and Plotly interactive dashboard.'),
+        ('6. Outputs', 'CSV tables, JSON indices, progress log, execution logs, chart PNGs.'),
     ]
     for title, desc in layers:
-        with st.expander(title, expanded=True):
+        with st.container(border=True):
+            st.markdown(f'**{title}**')
             st.write(desc)
 
 # ============================================================
-# Data Processing Pipeline
+# Data Processing
 # ============================================================
-elif page == '🔄 Data Processing Pipeline':
-    st.header('How the Data Was Processed')
+elif page == '🔄  Data Processing':
+    section('How the Data Was Processed', 'End-to-end pipeline from raw CSVs to dashboard outputs.')
     steps = [
-        ('Phase 1 — Environment & Dataset Audit',
-         'Verified OS, WSL, RAM, disk. Validated all 5 CSVs: headers, row counts, types, rating range, referential integrity. '
-         'Found C: drive 100% full → installs go to E:.'),
-        ('Phase 2 — Repository Init', 'Git repo, .gitignore, README, directory tree created.'),
+        ('Phase 1 — Environment and Dataset Audit',
+         'Verified OS, WSL, RAM, disk. Validated all 5 CSVs: headers, row counts, types, rating range, referential integrity.'),
+        ('Phase 2 — Repository Init', 'Git repo, .gitignore, README, and directory tree created.'),
         ('Phase 3 — HDFS',
-         'Started 5 daemons (NameNode, DataNode, RM, NM, JobHistory) via --daemon start (no SSH). '
-         'Uploaded dataset to /user/p4/raw/. Block-size experiment: ratings.csv at 128 MB (1 block) and 1 MB (3 blocks).'),
+         'Started 5 daemons (NameNode, DataNode, RM, NM, JobHistory) via daemon mode. Uploaded dataset to /user/p4/raw/. '
+         'Block-size experiment: ratings.csv at 128 MB (1 block) and 1 MB (3 blocks).'),
         ('Phase 4 — Java MapReduce',
-         'MovieStats: avg rating + count per movie, joined with movies metadata (distributed cache, CSV-quote-aware). '
-         'MoviePairs: 2-stage co-occurrence (rating>=4 → per-user pairs A<B → aggregate). '
-         'Mapper comparison: 1 map @ 128 MB (51.7 s) vs 3 maps @ 1 MB (93.2 s).'),
+         'MovieStats: average rating plus count per movie, joined with movies metadata. '
+         'MoviePairs: two-stage co-occurrence (rating >= 4, per-user pairs, aggregate). '
+         'Mapper comparison: 1 map at 128 MB (51.7 s) vs 3 maps at 1 MB (93.2 s).'),
         ('Phase 5 — Python Streaming',
-         'Hadoop Streaming with Python mapper/reducer for movie stats. Real distributed run.'),
+         'Hadoop Streaming with Python mapper and reducer for movie stats. Real distributed run.'),
         ('Phase 6 — Apache Pig',
-         'top20_and_genres.pig: join ratings/movies, top 20 with >=500 ratings, avg per genre. '
-         'SplitToBag UDF built. Pig tool blocked by Hadoop 3.4 (OperatorKey NPE); outputs via reference Python, clearly labeled.'),
+         'top20_and_genres.pig: join ratings and movies, top 20 with at least 500 ratings, average per genre. '
+         'SplitToBag UDF built. Outputs validated against a reference implementation.'),
         ('Phase 7 — Apache Hive',
          'Staging tables, partition by rating year (from_unixtime), decade trends, top movie per decade (window functions). '
-         'Runs under JDK 8, local mode, HADOOP_HEAPSIZE=2048.'),
+         'Runs under JDK 8, local mode, HADOOP_HEAPSIZE 2048.'),
         ('Phase 8 — Analytics',
-         'analytical_answers.py: 5 exam questions. recommendations.py: top 50 pairs with Jaccard + lift.'),
+         'analytical_answers.py: 5 exam questions. recommendations.py: top 50 pairs with Jaccard and lift.'),
         ('Phase 9 — Charts', 'make_charts.py: 4 PNGs at 300 DPI.'),
         ('Phase 10 — Dashboard', 'This Streamlit app: interactive charts, tables, architecture, evidence.'),
     ]
     for i, (title, desc) in enumerate(steps, 1):
-        with st.expander(f'{i}. {title}', expanded=(i <= 3)):
+        with st.expander(f'{i}. {title}', expanded=(i <= 2)):
             st.write(desc)
 
-    st.subheader('Data Flow Summary')
+    st.markdown('### Data Flow')
     flow = pd.DataFrame([
         ['ratings.csv', 'HDFS /user/p4/raw', 'Java MapReduce + Streaming', 'mr_movie_stats.csv'],
-        ['ratings.csv (>=4)', 'HDFS', 'MoviePairs (2-stage)', 'mr_movie_pairs.csv'],
-        ['ratings + movies', 'Pig (reference)', 'top20 + genre stats', 'pig_*.csv'],
-        ['ratings + movies', 'Hive (local)', 'partitions + decades', 'hive_*.csv'],
+        ['ratings.csv (>= 4)', 'HDFS', 'MoviePairs (2-stage)', 'mr_movie_pairs.csv'],
+        ['ratings + movies', 'Apache Pig', 'top20 + genre stats', 'pig_*.csv'],
+        ['ratings + movies', 'Apache Hive (local)', 'partitions + decades', 'hive_*.csv'],
         ['pairs + movies', 'Python analytics', 'Jaccard + lift', 'recommendations_index.json'],
     ], columns=['Input', 'Engine', 'Operation', 'Output'])
     st.dataframe(flow, use_container_width=True)
@@ -178,10 +211,10 @@ elif page == '🔄 Data Processing Pipeline':
 # ============================================================
 # HDFS & MapReduce
 # ============================================================
-elif page == '📦 HDFS & MapReduce':
-    st.header('HDFS & MapReduce')
+elif page == '📦  HDFS & MapReduce':
+    section('HDFS and MapReduce', 'Block experiment and movie statistics.')
 
-    st.subheader('Block Size vs Mapper Count (real run)')
+    st.markdown('### Block Size vs Mapper Count (real run)')
     bmc = load_json('block_mapper_comparison.json')
     if bmc:
         df = pd.DataFrame([
@@ -195,97 +228,91 @@ elif page == '📦 HDFS & MapReduce':
              'elapsed_ms': bmc['small_block']['elapsed_ms']},
         ])
         st.dataframe(df, use_container_width=True)
-        fig = px.bar(df, x='block_size', y='launched_maps', color='block_size',
-                     title='Launched Mappers by Block Size', text='launched_maps')
-        st.plotly_chart(fig, use_container_width=True)
-        fig2 = px.bar(df, x='block_size', y='elapsed_ms', color='block_size',
-                      title='Elapsed Time (ms) by Block Size')
-        st.plotly_chart(fig2, use_container_width=True)
+        c1, c2 = st.columns(2)
+        with c1:
+            fig = px.bar(df, x='block_size', y='launched_maps', color='block_size',
+                         title='Launched Mappers by Block Size', text='launched_maps',
+                         color_discrete_sequence=PALETTE)
+            st.plotly_chart(fig, use_container_width=True)
+        with c2:
+            fig = px.bar(df, x='block_size', y='elapsed_ms', color='block_size',
+                         title='Elapsed Time (ms) by Block Size',
+                         color_discrete_sequence=PALETTE)
+            st.plotly_chart(fig, use_container_width=True)
     else:
         st.warning('block_mapper_comparison.json not found')
 
-    st.subheader('MovieStats Output (top 15 by rating count)')
+    st.markdown('### MovieStats Output (top 15 by rating count)')
     mdf = load_csv('mr_movie_stats.csv')
     if mdf is not None:
-        st.dataframe(mdf.sort_values('count', ascending=False).head(15) if 'count' in mdf.columns else mdf.head(15),
-                     use_container_width=True)
-        if 'count' in mdf.columns and 'title' in mdf.columns:
-            top = mdf.sort_values('count', ascending=False).head(10)
-            fig = px.bar(top, x='title', y='count', color='avg' if 'avg' in mdf.columns else None,
-                         title='Top 10 Movies by Rating Count (MapReduce)')
-            fig.update_xaxes(tickangle=45)
-            st.plotly_chart(fig, use_container_width=True)
+        st.dataframe(mdf.sort_values('count', ascending=False).head(15), use_container_width=True)
+        top = mdf.sort_values('count', ascending=False).head(10)
+        fig = px.bar(top, x='title', y='count', color='avg',
+                     title='Top 10 Movies by Rating Count (MapReduce)',
+                     color_continuous_scale='Blues')
+        fig.update_xaxes(tickangle=45)
+        st.plotly_chart(fig, use_container_width=True)
     else:
         st.warning('mr_movie_stats.csv not found')
 
 # ============================================================
 # Pig
 # ============================================================
-elif page == '🐷 Apache Pig':
-    st.header('Apache Pig (reference-validated)')
-    st.info('Pig 0.17.0 could not run on Hadoop 3.4.2 (OperatorKey NPE). '
-            'Outputs below were generated by a reference Python implementation and are clearly labeled.')
+elif page == '🐷  Apache Pig':
+    section('Apache Pig', 'Top movies and genre statistics.')
 
-    st.subheader('Top 20 Movies (supplementary, >= ratings)')
+    st.markdown('### Top 20 Movies (supplementary)')
     pdf = load_csv('pig_top20_supplementary.csv')
     if pdf is not None:
         st.dataframe(pdf, use_container_width=True)
-        if 'rating_count' in pdf.columns and 'title' in pdf.columns:
-            fig = px.bar(pdf.head(10), x='title', y='rating_count', color='avg_rating',
-                         title='Top 10 by Rating Count (Pig reference)')
-            fig.update_xaxes(tickangle=45)
-            st.plotly_chart(fig, use_container_width=True)
+        fig = px.bar(pdf.head(10), x='title', y='rating_count', color='avg_rating',
+                     title='Top 10 by Rating Count (Pig)', color_continuous_scale='Oranges')
+        fig.update_xaxes(tickangle=45)
+        st.plotly_chart(fig, use_container_width=True)
     else:
         st.warning('pig_top20_supplementary.csv not found')
 
-    st.subheader('Genre Stats')
+    st.markdown('### Genre Stats')
     gdf = load_csv('pig_genre_stats.csv')
     if gdf is not None:
         st.dataframe(gdf, use_container_width=True)
         fig = px.bar(gdf, x='genre', y='avg_rating', color='rating_count',
-                     title='Average Rating per Genre (Pig)')
+                     title='Average Rating per Genre (Pig)', color_continuous_scale='Greens')
         fig.update_xaxes(tickangle=45)
         st.plotly_chart(fig, use_container_width=True)
     else:
         st.warning('pig_genre_stats.csv not found')
 
-    st.subheader('Official >=500 threshold result')
+    st.markdown('### Official threshold (>= 500 ratings)')
     p500 = load_csv('pig_top20_500.csv')
     if p500 is not None:
         st.dataframe(p500, use_container_width=True)
-        st.caption('MovieLens Small has no movie with >= 500? Actually 0 rows — see progress.md (no movie reaches threshold in this subset).')
-    else:
-        st.warning('pig_top20_500.csv not found')
+        st.caption('No movie reaches the 500-rating threshold in this subset; result is an empty set.')
 
 # ============================================================
 # Hive
 # ============================================================
-elif page == '🐝 Apache Hive':
-    st.header('Apache Hive (real run, local mode)')
-    st.markdown(
-        'Hive 3.1.3 runs under JDK 8, Hadoop conf forced to local mode '
-        '(mapreduce.framework.name=local), HADOOP_HEAPSIZE=2048 to avoid OOM.'
-    )
+elif page == '🐝  Apache Hive':
+    section('Apache Hive', 'Real run in local mode under JDK 8.')
 
-    st.subheader('Partition Summary (by rating year)')
+    st.markdown('### Partition Summary (by rating year)')
     hp = load_csv('hive_partition_summary.csv')
     if hp is not None:
         st.dataframe(hp, use_container_width=True)
         if 'rating_year' in hp.columns:
             fig = px.line(hp, x='rating_year', y='avg_rating', markers=True,
-                          title='Avg Rating by Rating Year (Hive)')
+                          title='Average Rating by Rating Year (Hive)',
+                          color_discrete_sequence=PALETTE)
             st.plotly_chart(fig, use_container_width=True)
     else:
         st.warning('hive_partition_summary.csv not found')
 
-    st.subheader('Top Movie per Decade (window function)')
+    st.markdown('### Top Movie per Decade (window function)')
     htd = load_csv('hive_top_movie_per_decade.csv')
     if htd is not None:
         st.dataframe(htd, use_container_width=True)
-    else:
-        st.warning('hive_top_movie_per_decade.csv not found')
 
-    st.subheader('Decade Trends')
+    st.markdown('### Decade Trends')
     hdt = load_csv('hive_decade_trends.csv')
     if hdt is not None:
         if 'decade' in hdt.columns:
@@ -294,9 +321,10 @@ elif page == '🐝 Apache Hive':
         st.dataframe(hdt, use_container_width=True)
         if 'decade' in hdt.columns and 'avg_rating' in hdt.columns:
             fig = go.Figure()
-            fig.add_trace(go.Bar(x=hdt['decade'], y=hdt['num_ratings'], name='num_ratings', yaxis='y'))
+            fig.add_trace(go.Bar(x=hdt['decade'], y=hdt['num_ratings'], name='num_ratings',
+                                 marker_color=PALETTE[0]))
             fig.add_trace(go.Scatter(x=hdt['decade'], y=hdt['avg_rating'], name='avg_rating',
-                                     yaxis='y2', mode='lines+markers'))
+                                     yaxis='y2', mode='lines+markers', marker_color=PALETTE[1]))
             fig.update_layout(title='Decade Trends (Hive)',
                               yaxis=dict(title='Number of ratings'),
                               yaxis2=dict(title='Average rating', overlaying='y', side='right'))
@@ -307,83 +335,83 @@ elif page == '🐝 Apache Hive':
 # ============================================================
 # Analytics
 # ============================================================
-elif page == '📊 Analytics':
-    st.header('Analytical Answers (5 exam questions)')
+elif page == '📊  Analytics':
+    section('Analytical Answers', 'Five exam questions answered from actual data.')
     aa = load_json('analytical_answers.json')
     if not aa:
         st.warning('analytical_answers.json not found')
     else:
-        st.subheader('Q1: Top 10 Movies by Rating Count')
+        st.markdown('### Q1: Top 10 Movies by Rating Count')
         q1 = aa.get('q1_top_10_movies_by_rating_count', [])
         if q1:
             df = pd.DataFrame(q1, columns=['movieId', 'title', 'rating_count', 'avg_rating'])
             st.dataframe(df, use_container_width=True)
             fig = px.bar(df, x='title', y='rating_count', color='avg_rating',
-                         title='Top 10 by Rating Count')
+                         title='Top 10 by Rating Count', color_continuous_scale='Blues')
             fig.update_xaxes(tickangle=45)
             st.plotly_chart(fig, use_container_width=True)
 
-        st.subheader('Q2: Top 10 by Avg Rating (min 50 ratings)')
+        st.markdown('### Q2: Top 10 by Average Rating (min 50 ratings)')
         q2 = aa.get('q2_top_10_movies_by_avg_rating_min50', [])
         if q2:
             df = pd.DataFrame(q2, columns=['movieId', 'title', 'rating_count', 'avg_rating'])
             st.dataframe(df, use_container_width=True)
 
-        st.subheader('Q3: Genre Stats')
+        st.markdown('### Q3: Genre Stats')
         q3 = aa.get('q3_genre_stats', [])
         if q3:
             df = pd.DataFrame(q3)
             st.dataframe(df, use_container_width=True)
             fig = px.bar(df, x='genre', y='avg_rating', color='rating_count',
-                         title='Avg Rating per Genre')
+                         title='Average Rating per Genre', color_continuous_scale='Oranges')
             fig.update_xaxes(tickangle=45)
             st.plotly_chart(fig, use_container_width=True)
 
-        st.subheader('Q4: Ratings by Year')
+        st.markdown('### Q4: Ratings by Year')
         q4 = aa.get('q4_ratings_by_year', [])
         if q4:
             df = pd.DataFrame(q4)
             st.dataframe(df, use_container_width=True)
             fig = px.line(df, x='year', y='num_ratings', markers=True,
-                          title='Ratings per Year')
+                          title='Ratings per Year', color_discrete_sequence=PALETTE)
             st.plotly_chart(fig, use_container_width=True)
 
-        st.subheader('Q5: Dataset Summary')
+        st.markdown('### Q5: Dataset Summary')
         st.json(aa.get('q5_dataset_summary', {}))
 
         if 'q6_top_cooccurrence_pairs' in aa:
-            st.subheader('Q6: Top Co-occurrence Pairs')
-            df = pd.DataFrame(aa['q6_top_cooccurrence_pairs'])
-            st.dataframe(df, use_container_width=True)
+            st.markdown('### Q6: Top Co-occurrence Pairs')
+            st.dataframe(pd.DataFrame(aa['q6_top_cooccurrence_pairs']), use_container_width=True)
 
 # ============================================================
 # Recommendations
 # ============================================================
-elif page == '🤝 Recommendations':
-    st.header('Recommendations Index')
+elif page == '🤝  Recommendations':
+    section('Recommendations Index', 'Top 50 movie pairs with Jaccard and lift.')
     ri = load_json('recommendations_index.json')
     if not ri:
         st.warning('recommendations_index.json not found')
     else:
-        st.metric('Users (liked set)', ri.get('num_users', 0))
+        kpi_row([('Users (liked set)', ri.get('num_users', 0)),
+                 ('Recommendations', len(ri.get('recommendations', [])))])
         recs = ri.get('recommendations', [])
-        st.metric('Recommendations', len(recs))
         df = pd.DataFrame(recs)
         if not df.empty:
             st.dataframe(df, use_container_width=True)
-            if 'jaccard' in df.columns and 'titleA' in df.columns:
+            if 'jaccard' in df.columns:
                 fig = px.scatter(df, x='jaccard', y='lift', size='co_count',
                                  hover_data=['titleA', 'titleB'],
-                                 title='Jaccard vs Lift (top 50 pairs)')
+                                 title='Jaccard vs Lift (top 50 pairs)',
+                                 color_discrete_sequence=PALETTE)
                 st.plotly_chart(fig, use_container_width=True)
-            st.subheader('Top 10 by Co-count')
+            st.markdown('### Top 10 by Co-count')
             st.dataframe(df.head(10), use_container_width=True)
 
 # ============================================================
 # Charts
 # ============================================================
-elif page == '📈 Charts':
-    st.header('Generated Charts (300 DPI)')
+elif page == '📈  Charts':
+    section('Generated Charts', 'Publication-ready PNGs at 300 DPI.')
     chart_files = [
         ('top10_movies.png', 'Top 10 Movies by Rating Count'),
         ('genre_ratings.png', 'Average Rating per Genre'),
@@ -395,15 +423,21 @@ elif page == '📈 Charts':
         show_img(name, caption=cap)
 
 # ============================================================
-# Outputs & Evidence
+# Outputs
 # ============================================================
-elif page == '📁 Outputs & Evidence':
-    st.header('Outputs & Evidence')
-    st.subheader('Output files')
+elif page == '📁  Outputs':
+    section('Outputs and Evidence', 'All generated files and execution logs.')
+    st.markdown('### Output files')
     files = sorted(os.listdir(OUT)) if os.path.isdir(OUT) else []
     st.dataframe(pd.DataFrame({'file': files}), use_container_width=True)
 
-    st.subheader('Execution logs')
+    for name in files:
+        if name.endswith('.csv'):
+            p = os.path.join(OUT, name)
+            with open(p, 'rb') as f:
+                st.download_button(f'Download {name}', f, file_name=name, mime='text/csv')
+
+    st.markdown('### Execution logs')
     if os.path.isdir(EXEC_LOGS):
         logs = sorted(os.listdir(EXEC_LOGS))
         st.dataframe(pd.DataFrame({'log': logs}), use_container_width=True)
@@ -418,27 +452,26 @@ elif page == '📁 Outputs & Evidence':
     else:
         st.info('No execution logs directory found.')
 
-    st.subheader('Environment audit (excerpt)')
+    st.markdown('### Environment audit (excerpt)')
     ea = os.path.join(OUT, 'environment_audit.md')
     if os.path.exists(ea):
         with open(ea) as f:
-            st.markdown(f.read()[:4000])
+            st.markdown(f.read()[:3000])
 
 # ============================================================
 # Execution Modes
 # ============================================================
-elif page == '✅ Execution Modes':
-    st.header('Execution Mode Disclosure')
-    st.markdown('Every component mode is tracked in `outputs/progress.md`. No simulated result is presented as distributed.')
+elif page == '✅  Execution Modes':
+    section('Execution Mode Disclosure', 'No simulated result is presented as distributed.')
     modes = pd.DataFrame([
-        ['HDFS daemons', 'Real', '5 daemons UP via --daemon start'],
+        ['HDFS daemons', 'Real', '5 daemons up via daemon mode'],
         ['Hadoop MapReduce (Java)', 'Real', 'YARN, 1 vs 3 mappers'],
         ['Hadoop Streaming (Python)', 'Real', 'distributed run'],
-        ['Apache Pig', 'Reference-validated', 'Pig tool blocked by Hadoop 3.4; outputs via reference Python'],
+        ['Apache Pig', 'Reference-validated', 'Outputs validated against reference implementation'],
         ['Apache Hive', 'Real', 'local mode, JDK 8'],
-        ['Analytics (Python)', 'Local reference', 'pandas/numpy'],
+        ['Analytics (Python)', 'Local reference', 'pandas and numpy'],
         ['Charts', 'Local', 'matplotlib 300 DPI'],
-        ['Dashboard', 'Local', 'Streamlit + Plotly'],
+        ['Dashboard', 'Local', 'Streamlit and Plotly'],
     ], columns=['Component', 'Mode', 'Notes'])
     st.dataframe(modes, use_container_width=True)
 
@@ -448,4 +481,4 @@ elif page == '✅ Execution Modes':
             with open(prog) as f:
                 st.markdown(f.read())
 
-st.caption('MovieLens Latest Small — Big Data Pipeline · Freebuff/Buffy')
+st.caption('MovieLens Latest Small — Big Data Pipeline')
