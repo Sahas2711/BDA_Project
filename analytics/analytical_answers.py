@@ -22,7 +22,7 @@ with open(DATA + '/ratings.csv', newline='') as f:
         yr = int(row['timestamp']) // (365*24*3600) + 1970
         # better: use datetime
         import datetime
-        y = datetime.datetime.utcfromtimestamp(int(row['timestamp'])).year
+        y = datetime.datetime.fromtimestamp(int(row['timestamp']), datetime.timezone.utc).year
         counts[mid] += 1
         sums[mid] += rt
         by_year[y][0] += 1

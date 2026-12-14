@@ -64,7 +64,7 @@ by_year = collections.defaultdict(lambda: [0, 0.0])
 import datetime
 with open(DATA + '/ratings.csv', newline='') as f:
     for row in csv.DictReader(f):
-        y = datetime.datetime.utcfromtimestamp(int(row['timestamp'])).year
+        y = datetime.datetime.fromtimestamp(int(row['timestamp']), datetime.timezone.utc).year
         by_year[y][0] += 1
         by_year[y][1] += float(row['rating'])
 years = sorted(by_year)

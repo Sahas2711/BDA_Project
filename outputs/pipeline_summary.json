@@ -1,0 +1,44 @@
+{
+  "dataset": {
+    "ratings": 100836,
+    "users": 610,
+    "movies": 9742,
+    "tags": 3683
+  },
+  "hdfs": {
+    "block_size_default_bytes": 134217728,
+    "block_size_small_bytes": 1048576,
+    "default_blocks": 1,
+    "small_blocks": 3,
+    "default_maps": 1,
+    "small_maps": 3,
+    "default_elapsed_ms": 51720,
+    "small_elapsed_ms": 93154
+  },
+  "mapreduce": {
+    "movies_with_ratings": 9724,
+    "liked_ratings_ge4": 48580,
+    "unique_pairs": 3000180,
+    "top_pair": "318+356 (Shawshank + Forrest Gump) = 168"
+  },
+  "hive": {
+    "partition_rows": 23,
+    "top_movie_per_decade_rows": 9,
+    "decade_trends_rows": 13
+  },
+  "pig": {
+    "top20_supplementary_rows": 20,
+    "genre_stats_rows": 20,
+    "top20_500_rows": 0
+  },
+  "analytics": {
+    "recommendations": 50
+  },
+  "charts": [
+    "top10_movies.png",
+    "genre_ratings.png",
+    "ratings_by_year.png",
+    "decade_trends.png",
+    "architecture.png"
+  ]
+}

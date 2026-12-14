@@ -136,10 +136,23 @@ Phase 2 — Repository initialization.
 
 ## Phase 11 — Integration Testing
 
-**Status:** PENDING
+**Status:** SUCCESS
+
+### Tasks completed
+- Streamlit app starts without errors (headless smoke test on port 8503).
+- All output CSVs/JSONs load and render in dashboard tabs.
+- Architecture diagram generated at charts/architecture.png.
+- NameError (trailing `PY`) in ui/app.py fixed.
+
+### Remaining issues
+- Dashboard visual correctness not verified in a browser (user to check).
 
 ---
 
 ## Phase 12 — GitHub Preparation
 
-**Status:** PENDING
+**Status:** IN PROGRESS
+
+### Tasks completed
+- Architecture diagram and enriched Streamlit dashboard committed.
+- progress.md updated.
