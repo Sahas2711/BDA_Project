@@ -60,7 +60,7 @@ def load_csv(name, columns=None):
 def show_img(name, caption=None):
     p = os.path.join(CHARTS, name)
     if os.path.exists(p):
-        st.image(p, caption=caption, use_container_width=True)
+        st.image(p, caption=caption, width="stretch")
     else:
         st.warning(f'Missing chart: {name}')
 
@@ -206,7 +206,7 @@ elif page == '🔄  Data Processing':
         ['ratings + movies', 'Apache Hive (local)', 'partitions + decades', 'hive_*.csv'],
         ['pairs + movies', 'Python analytics', 'Jaccard + lift', 'recommendations_index.json'],
     ], columns=['Input', 'Engine', 'Operation', 'Output'])
-    st.dataframe(flow, use_container_width=True)
+    st.dataframe(flow, width="stretch")
 
 # ============================================================
 # HDFS & MapReduce
@@ -227,31 +227,31 @@ elif page == '📦  HDFS & MapReduce':
              'launched_maps': bmc['small_block']['launched_maps'],
              'elapsed_ms': bmc['small_block']['elapsed_ms']},
         ])
-        st.dataframe(df, use_container_width=True)
+        st.dataframe(df, width="stretch")
         c1, c2 = st.columns(2)
         with c1:
             fig = px.bar(df, x='block_size', y='launched_maps', color='block_size',
                          title='Launched Mappers by Block Size', text='launched_maps',
                          color_discrete_sequence=PALETTE)
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
         with c2:
             fig = px.bar(df, x='block_size', y='elapsed_ms', color='block_size',
                          title='Elapsed Time (ms) by Block Size',
                          color_discrete_sequence=PALETTE)
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
     else:
         st.warning('block_mapper_comparison.json not found')
 
     st.markdown('### MovieStats Output (top 15 by rating count)')
     mdf = load_csv('mr_movie_stats.csv')
     if mdf is not None:
-        st.dataframe(mdf.sort_values('count', ascending=False).head(15), use_container_width=True)
+        st.dataframe(mdf.sort_values('count', ascending=False).head(15), width="stretch")
         top = mdf.sort_values('count', ascending=False).head(10)
         fig = px.bar(top, x='title', y='count', color='avg',
                      title='Top 10 Movies by Rating Count (MapReduce)',
                      color_continuous_scale='Blues')
         fig.update_xaxes(tickangle=45)
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
     else:
         st.warning('mr_movie_stats.csv not found')
 
@@ -264,29 +264,29 @@ elif page == '🐷  Apache Pig':
     st.markdown('### Top 20 Movies (supplementary)')
     pdf = load_csv('pig_top20_supplementary.csv')
     if pdf is not None:
-        st.dataframe(pdf, use_container_width=True)
+        st.dataframe(pdf, width="stretch")
         fig = px.bar(pdf.head(10), x='title', y='rating_count', color='avg_rating',
                      title='Top 10 by Rating Count (Pig)', color_continuous_scale='Oranges')
         fig.update_xaxes(tickangle=45)
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
     else:
         st.warning('pig_top20_supplementary.csv not found')
 
     st.markdown('### Genre Stats')
     gdf = load_csv('pig_genre_stats.csv')
     if gdf is not None:
-        st.dataframe(gdf, use_container_width=True)
+        st.dataframe(gdf, width="stretch")
         fig = px.bar(gdf, x='genre', y='avg_rating', color='rating_count',
                      title='Average Rating per Genre (Pig)', color_continuous_scale='Greens')
         fig.update_xaxes(tickangle=45)
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
     else:
         st.warning('pig_genre_stats.csv not found')
 
     st.markdown('### Official threshold (>= 500 ratings)')
     p500 = load_csv('pig_top20_500.csv')
     if p500 is not None:
-        st.dataframe(p500, use_container_width=True)
+        st.dataframe(p500, width="stretch")
         st.caption('No movie reaches the 500-rating threshold in this subset; result is an empty set.')
 
 # ============================================================
@@ -298,19 +298,19 @@ elif page == '🐝  Apache Hive':
     st.markdown('### Partition Summary (by rating year)')
     hp = load_csv('hive_partition_summary.csv')
     if hp is not None:
-        st.dataframe(hp, use_container_width=True)
+        st.dataframe(hp, width="stretch")
         if 'rating_year' in hp.columns:
             fig = px.line(hp, x='rating_year', y='avg_rating', markers=True,
                           title='Average Rating by Rating Year (Hive)',
                           color_discrete_sequence=PALETTE)
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
     else:
         st.warning('hive_partition_summary.csv not found')
 
     st.markdown('### Top Movie per Decade (window function)')
     htd = load_csv('hive_top_movie_per_decade.csv')
     if htd is not None:
-        st.dataframe(htd, use_container_width=True)
+        st.dataframe(htd, width="stretch")
 
     st.markdown('### Decade Trends')
     hdt = load_csv('hive_decade_trends.csv')
@@ -318,7 +318,7 @@ elif page == '🐝  Apache Hive':
         if 'decade' in hdt.columns:
             hdt = hdt[hdt['decade'].notna()]
             hdt = hdt[hdt['decade'].astype(str).str.upper() != 'NULL']
-        st.dataframe(hdt, use_container_width=True)
+        st.dataframe(hdt, width="stretch")
         if 'decade' in hdt.columns and 'avg_rating' in hdt.columns:
             fig = go.Figure()
             fig.add_trace(go.Bar(x=hdt['decade'], y=hdt['num_ratings'], name='num_ratings',
@@ -328,7 +328,7 @@ elif page == '🐝  Apache Hive':
             fig.update_layout(title='Decade Trends (Hive)',
                               yaxis=dict(title='Number of ratings'),
                               yaxis2=dict(title='Average rating', overlaying='y', side='right'))
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
     else:
         st.warning('hive_decade_trends.csv not found')
 
@@ -345,43 +345,43 @@ elif page == '📊  Analytics':
         q1 = aa.get('q1_top_10_movies_by_rating_count', [])
         if q1:
             df = pd.DataFrame(q1, columns=['movieId', 'title', 'rating_count', 'avg_rating'])
-            st.dataframe(df, use_container_width=True)
+            st.dataframe(df, width="stretch")
             fig = px.bar(df, x='title', y='rating_count', color='avg_rating',
                          title='Top 10 by Rating Count', color_continuous_scale='Blues')
             fig.update_xaxes(tickangle=45)
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
 
         st.markdown('### Q2: Top 10 by Average Rating (min 50 ratings)')
         q2 = aa.get('q2_top_10_movies_by_avg_rating_min50', [])
         if q2:
             df = pd.DataFrame(q2, columns=['movieId', 'title', 'rating_count', 'avg_rating'])
-            st.dataframe(df, use_container_width=True)
+            st.dataframe(df, width="stretch")
 
         st.markdown('### Q3: Genre Stats')
         q3 = aa.get('q3_genre_stats', [])
         if q3:
             df = pd.DataFrame(q3)
-            st.dataframe(df, use_container_width=True)
+            st.dataframe(df, width="stretch")
             fig = px.bar(df, x='genre', y='avg_rating', color='rating_count',
                          title='Average Rating per Genre', color_continuous_scale='Oranges')
             fig.update_xaxes(tickangle=45)
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
 
         st.markdown('### Q4: Ratings by Year')
         q4 = aa.get('q4_ratings_by_year', [])
         if q4:
             df = pd.DataFrame(q4)
-            st.dataframe(df, use_container_width=True)
+            st.dataframe(df, width="stretch")
             fig = px.line(df, x='year', y='num_ratings', markers=True,
                           title='Ratings per Year', color_discrete_sequence=PALETTE)
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
 
         st.markdown('### Q5: Dataset Summary')
         st.json(aa.get('q5_dataset_summary', {}))
 
         if 'q6_top_cooccurrence_pairs' in aa:
             st.markdown('### Q6: Top Co-occurrence Pairs')
-            st.dataframe(pd.DataFrame(aa['q6_top_cooccurrence_pairs']), use_container_width=True)
+            st.dataframe(pd.DataFrame(aa['q6_top_cooccurrence_pairs']), width="stretch")
 
 # ============================================================
 # Recommendations
@@ -397,15 +397,15 @@ elif page == '🤝  Recommendations':
         recs = ri.get('recommendations', [])
         df = pd.DataFrame(recs)
         if not df.empty:
-            st.dataframe(df, use_container_width=True)
+            st.dataframe(df, width="stretch")
             if 'jaccard' in df.columns:
                 fig = px.scatter(df, x='jaccard', y='lift', size='co_count',
                                  hover_data=['titleA', 'titleB'],
                                  title='Jaccard vs Lift (top 50 pairs)',
                                  color_discrete_sequence=PALETTE)
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
             st.markdown('### Top 10 by Co-count')
-            st.dataframe(df.head(10), use_container_width=True)
+            st.dataframe(df.head(10), width="stretch")
 
 # ============================================================
 # Charts
@@ -429,7 +429,7 @@ elif page == '📁  Outputs':
     section('Outputs and Evidence', 'All generated files and execution logs.')
     st.markdown('### Output files')
     files = sorted(os.listdir(OUT)) if os.path.isdir(OUT) else []
-    st.dataframe(pd.DataFrame({'file': files}), use_container_width=True)
+    st.dataframe(pd.DataFrame({'file': files}), width="stretch")
 
     for name in files:
         if name.endswith('.csv'):
@@ -440,7 +440,7 @@ elif page == '📁  Outputs':
     st.markdown('### Execution logs')
     if os.path.isdir(EXEC_LOGS):
         logs = sorted(os.listdir(EXEC_LOGS))
-        st.dataframe(pd.DataFrame({'log': logs}), use_container_width=True)
+        st.dataframe(pd.DataFrame({'log': logs}), width="stretch")
         selected = st.selectbox('View log', ['(none)'] + logs)
         if selected != '(none)':
             p = os.path.join(EXEC_LOGS, selected)
@@ -473,7 +473,7 @@ elif page == '✅  Execution Modes':
         ['Charts', 'Local', 'matplotlib 300 DPI'],
         ['Dashboard', 'Local', 'Streamlit and Plotly'],
     ], columns=['Component', 'Mode', 'Notes'])
-    st.dataframe(modes, use_container_width=True)
+    st.dataframe(modes, width="stretch")
 
     prog = os.path.join(OUT, 'progress.md')
     if os.path.exists(prog):
