@@ -41,3 +41,9 @@ credentials*
 # IDE
 .vscode/
 .idea/
+
+# Hadoop checksum files
+*.crc
+
+# Large generated pair outputs (regenerable)
+outputs/*_movie_pairs.csv
