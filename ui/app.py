@@ -36,16 +36,30 @@ if 'page' not in st.session_state:
 
 @st.cache_data(show_spinner=False)
 def load_json(name):
-    p = os.path.join(OUT, name)
-    if os.path.exists(p):
-        with open(p) as f:
-            return json.load(f)
+    # Try a few candidate locations so the app works regardless of how it is launched.
+    candidates = [os.path.join(OUT, name),
+                  os.path.join(os.getcwd(), 'outputs', name),
+                  os.path.join(os.getcwd(), name)]
+    for p in candidates:
+        if os.path.exists(p):
+            try:
+                with open(p, encoding='utf-8') as f:
+                    return json.load(f)
+            except (OSError, json.JSONDecodeError):
+                continue
     return None
 
 @st.cache_data(show_spinner=False)
 def load_csv(name):
-    p = os.path.join(OUT, name)
-    if not os.path.exists(p):
+    candidates = [os.path.join(OUT, name),
+                  os.path.join(os.getcwd(), 'outputs', name),
+                  os.path.join(os.getcwd(), name)]
+    p = None
+    for c in candidates:
+        if os.path.exists(c):
+            p = c
+            break
+    if p is None:
         return None
     try:
         if name in ('mr_movie_stats.csv', 'streaming_movie_stats.csv'):
