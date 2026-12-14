@@ -15,5 +15,5 @@
     "elapsed_ms": 93154,
     "input": "/user/p4/small_block"
   },
-  "note": "Same 2,483,723-byte ratings.csv; only dfs.blocksize at upload differed. maps should track HDFS block count."
+  "note": "Same 2,483,723-byte ratings.csv; only dfs.blocksize at upload differed. Mapper count follows input splits, which depend on InputFormat and split configuration, not universally on HDFS block count."
 }

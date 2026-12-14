@@ -1,251 +1,905 @@
 {
-  "q1_top_10_movies_by_rating_count": [
-    [
-      356,
-      "Forrest Gump (1994)",
-      329,
-      4.1641
+  "q1_highest_rated_min_1000": {
+    "threshold": 1000,
+    "qualifying_count": 0,
+    "qualifying_movies": [],
+    "supplementary_rankings": [
+      {
+        "threshold": 500,
+        "count": 0,
+        "movies": []
+      },
+      {
+        "threshold": 100,
+        "count": 138,
+        "movies": [
+          {
+            "movieId": 318,
+            "title": "Shawshank Redemption, The (1994)",
+            "rating_count": 317,
+            "avg_rating": 4.429
+          },
+          {
+            "movieId": 858,
+            "title": "Godfather, The (1972)",
+            "rating_count": 192,
+            "avg_rating": 4.2891
+          },
+          {
+            "movieId": 2959,
+            "title": "Fight Club (1999)",
+            "rating_count": 218,
+            "avg_rating": 4.2729
+          },
+          {
+            "movieId": 1221,
+            "title": "Godfather: Part II, The (1974)",
+            "rating_count": 129,
+            "avg_rating": 4.2597
+          },
+          {
+            "movieId": 48516,
+            "title": "Departed, The (2006)",
+            "rating_count": 107,
+            "avg_rating": 4.2523
+          },
+          {
+            "movieId": 1213,
+            "title": "Goodfellas (1990)",
+            "rating_count": 126,
+            "avg_rating": 4.25
+          },
+          {
+            "movieId": 912,
+            "title": "Casablanca (1942)",
+            "rating_count": 100,
+            "avg_rating": 4.24
+          },
+          {
+            "movieId": 58559,
+            "title": "Dark Knight, The (2008)",
+            "rating_count": 149,
+            "avg_rating": 4.2383
+          },
+          {
+            "movieId": 50,
+            "title": "Usual Suspects, The (1995)",
+            "rating_count": 204,
+            "avg_rating": 4.2377
+          },
+          {
+            "movieId": 1197,
+            "title": "Princess Bride, The (1987)",
+            "rating_count": 142,
+            "avg_rating": 4.2324
+          }
+        ]
+      },
+      {
+        "threshold": 50,
+        "count": 450,
+        "movies": [
+          {
+            "movieId": 318,
+            "title": "Shawshank Redemption, The (1994)",
+            "rating_count": 317,
+            "avg_rating": 4.429
+          },
+          {
+            "movieId": 858,
+            "title": "Godfather, The (1972)",
+            "rating_count": 192,
+            "avg_rating": 4.2891
+          },
+          {
+            "movieId": 2959,
+            "title": "Fight Club (1999)",
+            "rating_count": 218,
+            "avg_rating": 4.2729
+          },
+          {
+            "movieId": 1276,
+            "title": "Cool Hand Luke (1967)",
+            "rating_count": 57,
+            "avg_rating": 4.2719
+          },
+          {
+            "movieId": 750,
+            "title": "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb (1964)",
+            "rating_count": 97,
+            "avg_rating": 4.268
+          },
+          {
+            "movieId": 904,
+            "title": "Rear Window (1954)",
+            "rating_count": 84,
+            "avg_rating": 4.2619
+          },
+          {
+            "movieId": 1221,
+            "title": "Godfather: Part II, The (1974)",
+            "rating_count": 129,
+            "avg_rating": 4.2597
+          },
+          {
+            "movieId": 48516,
+            "title": "Departed, The (2006)",
+            "rating_count": 107,
+            "avg_rating": 4.2523
+          },
+          {
+            "movieId": 1213,
+            "title": "Goodfellas (1990)",
+            "rating_count": 126,
+            "avg_rating": 4.25
+          },
+          {
+            "movieId": 912,
+            "title": "Casablanca (1942)",
+            "rating_count": 100,
+            "avg_rating": 4.24
+          }
+        ]
+      }
     ],
-    [
-      318,
-      "Shawshank Redemption, The (1994)",
-      317,
-      4.429
+    "note": "MovieLens Latest Small contains no movie with 1,000 or more ratings; the qualifying list is therefore empty. Supplementary rankings use lower thresholds and are disclosed separately."
+  },
+  "q2_genre_ratings": {
+    "genre_stats": [
+      {
+        "genre": "Adventure",
+        "rating_count": 24161,
+        "weighted_avg_rating": 3.5086,
+        "movie_count": 1262
+      },
+      {
+        "genre": "Animation",
+        "rating_count": 6988,
+        "weighted_avg_rating": 3.6299,
+        "movie_count": 610
+      },
+      {
+        "genre": "Children",
+        "rating_count": 9208,
+        "weighted_avg_rating": 3.413,
+        "movie_count": 664
+      },
+      {
+        "genre": "Comedy",
+        "rating_count": 39053,
+        "weighted_avg_rating": 3.3847,
+        "movie_count": 3753
+      },
+      {
+        "genre": "Fantasy",
+        "rating_count": 11834,
+        "weighted_avg_rating": 3.491,
+        "movie_count": 778
+      },
+      {
+        "genre": "Romance",
+        "rating_count": 18124,
+        "weighted_avg_rating": 3.5065,
+        "movie_count": 1591
+      },
+      {
+        "genre": "Action",
+        "rating_count": 30635,
+        "weighted_avg_rating": 3.448,
+        "movie_count": 1828
+      },
+      {
+        "genre": "Crime",
+        "rating_count": 16681,
+        "weighted_avg_rating": 3.6583,
+        "movie_count": 1196
+      },
+      {
+        "genre": "Thriller",
+        "rating_count": 26452,
+        "weighted_avg_rating": 3.4937,
+        "movie_count": 1889
+      },
+      {
+        "genre": "Mystery",
+        "rating_count": 7674,
+        "weighted_avg_rating": 3.6325,
+        "movie_count": 573
+      },
+      {
+        "genre": "Horror",
+        "rating_count": 7291,
+        "weighted_avg_rating": 3.2582,
+        "movie_count": 977
+      },
+      {
+        "genre": "Drama",
+        "rating_count": 41928,
+        "weighted_avg_rating": 3.6562,
+        "movie_count": 4349
+      },
+      {
+        "genre": "War",
+        "rating_count": 4859,
+        "weighted_avg_rating": 3.8083,
+        "movie_count": 381
+      },
+      {
+        "genre": "Western",
+        "rating_count": 1930,
+        "weighted_avg_rating": 3.5839,
+        "movie_count": 167
+      },
+      {
+        "genre": "Sci-Fi",
+        "rating_count": 17243,
+        "weighted_avg_rating": 3.4557,
+        "movie_count": 980
+      },
+      {
+        "genre": "Musical",
+        "rating_count": 4138,
+        "weighted_avg_rating": 3.5637,
+        "movie_count": 333
+      },
+      {
+        "genre": "Film-Noir",
+        "rating_count": 870,
+        "weighted_avg_rating": 3.9201,
+        "movie_count": 85
+      },
+      {
+        "genre": "IMAX",
+        "rating_count": 4145,
+        "weighted_avg_rating": 3.6183,
+        "movie_count": 158
+      },
+      {
+        "genre": "Documentary",
+        "rating_count": 1219,
+        "weighted_avg_rating": 3.7978,
+        "movie_count": 438
+      }
     ],
-    [
-      296,
-      "Pulp Fiction (1994)",
-      307,
-      4.1971
+    "quality_ranking": [
+      {
+        "genre": "Film-Noir",
+        "rating_count": 870,
+        "weighted_avg_rating": 3.9201,
+        "movie_count": 85
+      },
+      {
+        "genre": "War",
+        "rating_count": 4859,
+        "weighted_avg_rating": 3.8083,
+        "movie_count": 381
+      },
+      {
+        "genre": "Documentary",
+        "rating_count": 1219,
+        "weighted_avg_rating": 3.7978,
+        "movie_count": 438
+      },
+      {
+        "genre": "Crime",
+        "rating_count": 16681,
+        "weighted_avg_rating": 3.6583,
+        "movie_count": 1196
+      },
+      {
+        "genre": "Drama",
+        "rating_count": 41928,
+        "weighted_avg_rating": 3.6562,
+        "movie_count": 4349
+      },
+      {
+        "genre": "Mystery",
+        "rating_count": 7674,
+        "weighted_avg_rating": 3.6325,
+        "movie_count": 573
+      },
+      {
+        "genre": "Animation",
+        "rating_count": 6988,
+        "weighted_avg_rating": 3.6299,
+        "movie_count": 610
+      },
+      {
+        "genre": "IMAX",
+        "rating_count": 4145,
+        "weighted_avg_rating": 3.6183,
+        "movie_count": 158
+      },
+      {
+        "genre": "Western",
+        "rating_count": 1930,
+        "weighted_avg_rating": 3.5839,
+        "movie_count": 167
+      },
+      {
+        "genre": "Musical",
+        "rating_count": 4138,
+        "weighted_avg_rating": 3.5637,
+        "movie_count": 333
+      },
+      {
+        "genre": "Adventure",
+        "rating_count": 24161,
+        "weighted_avg_rating": 3.5086,
+        "movie_count": 1262
+      },
+      {
+        "genre": "Romance",
+        "rating_count": 18124,
+        "weighted_avg_rating": 3.5065,
+        "movie_count": 1591
+      },
+      {
+        "genre": "Thriller",
+        "rating_count": 26452,
+        "weighted_avg_rating": 3.4937,
+        "movie_count": 1889
+      },
+      {
+        "genre": "Fantasy",
+        "rating_count": 11834,
+        "weighted_avg_rating": 3.491,
+        "movie_count": 778
+      },
+      {
+        "genre": "Sci-Fi",
+        "rating_count": 17243,
+        "weighted_avg_rating": 3.4557,
+        "movie_count": 980
+      },
+      {
+        "genre": "Action",
+        "rating_count": 30635,
+        "weighted_avg_rating": 3.448,
+        "movie_count": 1828
+      },
+      {
+        "genre": "Children",
+        "rating_count": 9208,
+        "weighted_avg_rating": 3.413,
+        "movie_count": 664
+      },
+      {
+        "genre": "Comedy",
+        "rating_count": 39053,
+        "weighted_avg_rating": 3.3847,
+        "movie_count": 3753
+      },
+      {
+        "genre": "Horror",
+        "rating_count": 7291,
+        "weighted_avg_rating": 3.2582,
+        "movie_count": 977
+      }
     ],
-    [
-      593,
-      "Silence of the Lambs, The (1991)",
-      279,
-      4.1613
-    ],
-    [
-      2571,
-      "Matrix, The (1999)",
-      278,
-      4.1924
-    ],
-    [
-      260,
-      "Star Wars: Episode IV - A New Hope (1977)",
-      251,
-      4.2311
-    ],
-    [
-      480,
-      "Jurassic Park (1993)",
-      238,
-      3.75
-    ],
-    [
-      110,
-      "Braveheart (1995)",
-      237,
-      4.0316
-    ],
-    [
-      589,
-      "Terminator 2: Judgment Day (1991)",
-      224,
-      3.971
-    ],
-    [
-      527,
-      "Schindler's List (1993)",
-      220,
-      4.225
+    "popularity_ranking": [
+      {
+        "genre": "Drama",
+        "rating_count": 41928,
+        "weighted_avg_rating": 3.6562,
+        "movie_count": 4349
+      },
+      {
+        "genre": "Comedy",
+        "rating_count": 39053,
+        "weighted_avg_rating": 3.3847,
+        "movie_count": 3753
+      },
+      {
+        "genre": "Action",
+        "rating_count": 30635,
+        "weighted_avg_rating": 3.448,
+        "movie_count": 1828
+      },
+      {
+        "genre": "Thriller",
+        "rating_count": 26452,
+        "weighted_avg_rating": 3.4937,
+        "movie_count": 1889
+      },
+      {
+        "genre": "Adventure",
+        "rating_count": 24161,
+        "weighted_avg_rating": 3.5086,
+        "movie_count": 1262
+      },
+      {
+        "genre": "Romance",
+        "rating_count": 18124,
+        "weighted_avg_rating": 3.5065,
+        "movie_count": 1591
+      },
+      {
+        "genre": "Sci-Fi",
+        "rating_count": 17243,
+        "weighted_avg_rating": 3.4557,
+        "movie_count": 980
+      },
+      {
+        "genre": "Crime",
+        "rating_count": 16681,
+        "weighted_avg_rating": 3.6583,
+        "movie_count": 1196
+      },
+      {
+        "genre": "Fantasy",
+        "rating_count": 11834,
+        "weighted_avg_rating": 3.491,
+        "movie_count": 778
+      },
+      {
+        "genre": "Children",
+        "rating_count": 9208,
+        "weighted_avg_rating": 3.413,
+        "movie_count": 664
+      },
+      {
+        "genre": "Mystery",
+        "rating_count": 7674,
+        "weighted_avg_rating": 3.6325,
+        "movie_count": 573
+      },
+      {
+        "genre": "Horror",
+        "rating_count": 7291,
+        "weighted_avg_rating": 3.2582,
+        "movie_count": 977
+      },
+      {
+        "genre": "Animation",
+        "rating_count": 6988,
+        "weighted_avg_rating": 3.6299,
+        "movie_count": 610
+      },
+      {
+        "genre": "War",
+        "rating_count": 4859,
+        "weighted_avg_rating": 3.8083,
+        "movie_count": 381
+      },
+      {
+        "genre": "IMAX",
+        "rating_count": 4145,
+        "weighted_avg_rating": 3.6183,
+        "movie_count": 158
+      },
+      {
+        "genre": "Musical",
+        "rating_count": 4138,
+        "weighted_avg_rating": 3.5637,
+        "movie_count": 333
+      },
+      {
+        "genre": "Western",
+        "rating_count": 1930,
+        "weighted_avg_rating": 3.5839,
+        "movie_count": 167
+      },
+      {
+        "genre": "Documentary",
+        "rating_count": 1219,
+        "weighted_avg_rating": 3.7978,
+        "movie_count": 438
+      },
+      {
+        "genre": "Film-Noir",
+        "rating_count": 870,
+        "weighted_avg_rating": 3.9201,
+        "movie_count": 85
+      }
     ]
-  ],
-  "q2_top_10_movies_by_avg_rating_min50": [
-    [
-      318,
-      "Shawshank Redemption, The (1994)",
-      317,
-      4.429
+  },
+  "q3_long_tail": {
+    "total_movies": 9742,
+    "movies_rated": 9724,
+    "movies_unrated": 18,
+    "unrated_movie_ids": [
+      1076,
+      2939,
+      3338,
+      3456,
+      4194,
+      5721,
+      6668,
+      6849,
+      7020,
+      7792,
+      8765,
+      25855,
+      26085,
+      30892,
+      32160,
+      32371,
+      34482,
+      85565
     ],
-    [
-      858,
-      "Godfather, The (1972)",
-      192,
-      4.2891
-    ],
-    [
-      2959,
-      "Fight Club (1999)",
-      218,
-      4.2729
-    ],
-    [
-      1276,
-      "Cool Hand Luke (1967)",
-      57,
-      4.2719
-    ],
-    [
-      750,
-      "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb (1964)",
-      97,
-      4.268
-    ],
-    [
-      904,
-      "Rear Window (1954)",
-      84,
-      4.2619
-    ],
-    [
-      1221,
-      "Godfather: Part II, The (1974)",
-      129,
-      4.2597
-    ],
-    [
-      48516,
-      "Departed, The (2006)",
-      107,
-      4.2523
-    ],
-    [
-      1213,
-      "Goodfellas (1990)",
-      126,
-      4.25
-    ],
-    [
-      912,
-      "Casablanca (1942)",
-      100,
-      4.24
-    ]
-  ],
-  "q3_genre_stats": [
-    {
-      "genre": "Film-Noir",
-      "rating_count": 870,
-      "avg_rating": 3.9201,
-      "movie_count": 85
+    "exactly_one_rating": {
+      "count": 3446,
+      "percentage": 35.37
     },
-    {
-      "genre": "War",
-      "rating_count": 4859,
-      "avg_rating": 3.8083,
-      "movie_count": 381
+    "at_most_five": {
+      "count": 6474,
+      "percentage": 66.45
     },
-    {
-      "genre": "Documentary",
-      "rating_count": 1219,
-      "avg_rating": 3.7978,
-      "movie_count": 438
+    "at_most_ten": {
+      "count": 7621,
+      "percentage": 78.23
     },
-    {
-      "genre": "Crime",
-      "rating_count": 16681,
-      "avg_rating": 3.6583,
-      "movie_count": 1196
-    },
-    {
-      "genre": "Drama",
-      "rating_count": 41928,
-      "avg_rating": 3.6562,
-      "movie_count": 4349
-    },
-    {
-      "genre": "Mystery",
-      "rating_count": 7674,
-      "avg_rating": 3.6325,
-      "movie_count": 573
-    },
-    {
-      "genre": "Animation",
-      "rating_count": 6988,
-      "avg_rating": 3.6299,
-      "movie_count": 610
-    },
-    {
-      "genre": "IMAX",
-      "rating_count": 4145,
-      "avg_rating": 3.6183,
-      "movie_count": 158
-    },
-    {
-      "genre": "Western",
-      "rating_count": 1930,
-      "avg_rating": 3.5839,
-      "movie_count": 167
-    },
-    {
-      "genre": "Musical",
-      "rating_count": 4138,
-      "avg_rating": 3.5637,
-      "movie_count": 333
-    },
-    {
-      "genre": "Adventure",
-      "rating_count": 24161,
-      "avg_rating": 3.5086,
-      "movie_count": 1262
-    },
-    {
-      "genre": "Romance",
-      "rating_count": 18124,
-      "avg_rating": 3.5065,
-      "movie_count": 1591
-    },
-    {
-      "genre": "Thriller",
-      "rating_count": 26452,
-      "avg_rating": 3.4937,
-      "movie_count": 1889
-    },
-    {
-      "genre": "Fantasy",
-      "rating_count": 11834,
-      "avg_rating": 3.491,
-      "movie_count": 778
-    },
-    {
-      "genre": "(no genres listed)",
-      "rating_count": 47,
-      "avg_rating": 3.4894,
-      "movie_count": 34
-    },
-    {
-      "genre": "Sci-Fi",
-      "rating_count": 17243,
-      "avg_rating": 3.4557,
-      "movie_count": 980
-    },
-    {
-      "genre": "Action",
-      "rating_count": 30635,
-      "avg_rating": 3.448,
-      "movie_count": 1828
-    },
-    {
-      "genre": "Children",
-      "rating_count": 9208,
-      "avg_rating": 3.413,
-      "movie_count": 664
-    },
-    {
-      "genre": "Comedy",
-      "rating_count": 39053,
-      "avg_rating": 3.3847,
-      "movie_count": 3753
-    },
-    {
-      "genre": "Horror",
-      "rating_count": 7291,
-      "avg_rating": 3.2582,
-      "movie_count": 977
+    "at_most_fifty": {
+      "count": 9306,
+      "percentage": 95.52
     }
-  ],
-  "q4_ratings_by_year": [
+  },
+  "q4_recommendations_for_popular_movies": {
+    "selected_movies": [
+      {
+        "movieId": 356,
+        "title": "Forrest Gump (1994)",
+        "rating_count": 329,
+        "top5_recommendations": [
+          {
+            "movieId": 318,
+            "title": "Shawshank Redemption, The (1994)",
+            "co_count": 168,
+            "countA": 249,
+            "countB": 274,
+            "confidence": 0.674699,
+            "jaccard": 0.473239,
+            "lift": 1.499604
+          },
+          {
+            "movieId": 296,
+            "title": "Pulp Fiction (1994)",
+            "co_count": 136,
+            "countA": 249,
+            "countB": 244,
+            "confidence": 0.546185,
+            "jaccard": 0.380952,
+            "lift": 1.363223
+          },
+          {
+            "movieId": 593,
+            "title": "Silence of the Lambs, The (1991)",
+            "co_count": 128,
+            "countA": 249,
+            "countB": 225,
+            "confidence": 0.514056,
+            "jaccard": 0.369942,
+            "lift": 1.391379
+          },
+          {
+            "movieId": 2571,
+            "title": "Matrix, The (1999)",
+            "co_count": 122,
+            "countA": 249,
+            "countB": 222,
+            "confidence": 0.48996,
+            "jaccard": 0.34957,
+            "lift": 1.344079
+          },
+          {
+            "movieId": 110,
+            "title": "Braveheart (1995)",
+            "co_count": 109,
+            "countA": 249,
+            "countB": 166,
+            "confidence": 0.437751,
+            "jaccard": 0.356209,
+            "lift": 1.605966
+          }
+        ]
+      },
+      {
+        "movieId": 318,
+        "title": "Shawshank Redemption, The (1994)",
+        "rating_count": 317,
+        "top5_recommendations": [
+          {
+            "movieId": 356,
+            "title": "Forrest Gump (1994)",
+            "co_count": 168,
+            "countA": 274,
+            "countB": 249,
+            "confidence": 0.613139,
+            "jaccard": 0.473239,
+            "lift": 1.499604
+          },
+          {
+            "movieId": 296,
+            "title": "Pulp Fiction (1994)",
+            "co_count": 158,
+            "countA": 274,
+            "countB": 244,
+            "confidence": 0.576642,
+            "jaccard": 0.438889,
+            "lift": 1.439243
+          },
+          {
+            "movieId": 593,
+            "title": "Silence of the Lambs, The (1991)",
+            "co_count": 140,
+            "countA": 274,
+            "countB": 225,
+            "confidence": 0.510949,
+            "jaccard": 0.389972,
+            "lift": 1.382968
+          },
+          {
+            "movieId": 527,
+            "title": "Schindler's List (1993)",
+            "co_count": 129,
+            "countA": 274,
+            "countB": 175,
+            "confidence": 0.470803,
+            "jaccard": 0.403125,
+            "lift": 1.638394
+          },
+          {
+            "movieId": 2571,
+            "title": "Matrix, The (1999)",
+            "co_count": 125,
+            "countA": 274,
+            "countB": 222,
+            "confidence": 0.456204,
+            "jaccard": 0.336927,
+            "lift": 1.25148
+          }
+        ]
+      },
+      {
+        "movieId": 296,
+        "title": "Pulp Fiction (1994)",
+        "rating_count": 307,
+        "top5_recommendations": [
+          {
+            "movieId": 318,
+            "title": "Shawshank Redemption, The (1994)",
+            "co_count": 158,
+            "countA": 244,
+            "countB": 274,
+            "confidence": 0.647541,
+            "jaccard": 0.438889,
+            "lift": 1.439243
+          },
+          {
+            "movieId": 593,
+            "title": "Silence of the Lambs, The (1991)",
+            "co_count": 152,
+            "countA": 244,
+            "countB": 225,
+            "confidence": 0.622951,
+            "jaccard": 0.479495,
+            "lift": 1.68612
+          },
+          {
+            "movieId": 356,
+            "title": "Forrest Gump (1994)",
+            "co_count": 136,
+            "countA": 244,
+            "countB": 249,
+            "confidence": 0.557377,
+            "jaccard": 0.380952,
+            "lift": 1.363223
+          },
+          {
+            "movieId": 2571,
+            "title": "Matrix, The (1999)",
+            "co_count": 127,
+            "countA": 244,
+            "countB": 222,
+            "confidence": 0.520492,
+            "jaccard": 0.374631,
+            "lift": 1.427836
+          },
+          {
+            "movieId": 50,
+            "title": "Usual Suspects, The (1995)",
+            "co_count": 124,
+            "countA": 244,
+            "countB": 163,
+            "confidence": 0.508197,
+            "jaccard": 0.438163,
+            "lift": 1.898723
+          }
+        ]
+      }
+    ],
+    "selection_basis": "Top 3 movies by total rating count in the catalog."
+  },
+  "q5_decade_trends": {
+    "decade_trends": [
+      {
+        "decade": 1900,
+        "num_ratings": 8,
+        "weighted_avg_rating": 3.3125,
+        "unweighted_avg_of_movie_avgs": 3.3333,
+        "num_movies": 3,
+        "median_rating": 3.5,
+        "highest_rated_movie": {
+          "movieId": 140541,
+          "title": "The Electric Hotel (1908)",
+          "rating_count": 1,
+          "avg_rating": 4.0
+        }
+      },
+      {
+        "decade": 1910,
+        "num_ratings": 8,
+        "weighted_avg_rating": 3.3125,
+        "unweighted_avg_of_movie_avgs": 3.25,
+        "num_movies": 7,
+        "median_rating": 3.5,
+        "highest_rated_movie": {
+          "movieId": 8511,
+          "title": "Immigrant, The (1917)",
+          "rating_count": 1,
+          "avg_rating": 4.5
+        }
+      },
+      {
+        "decade": 1920,
+        "num_ratings": 125,
+        "weighted_avg_rating": 3.74,
+        "unweighted_avg_of_movie_avgs": 3.6354,
+        "num_movies": 37,
+        "median_rating": 4.0,
+        "highest_rated_movie": {
+          "movieId": 25771,
+          "title": "Andalusian Dog, An (Chien andalou, Un) (1929)",
+          "rating_count": 4,
+          "avg_rating": 4.5
+        }
+      },
+      {
+        "decade": 1930,
+        "num_ratings": 687,
+        "weighted_avg_rating": 3.7336,
+        "unweighted_avg_of_movie_avgs": 3.5936,
+        "num_movies": 134,
+        "median_rating": 4.0,
+        "highest_rated_movie": {
+          "movieId": 84512,
+          "title": "Girls About Town (1931)",
+          "rating_count": 1,
+          "avg_rating": 5.0
+        }
+      },
+      {
+        "decade": 1940,
+        "num_ratings": 1101,
+        "weighted_avg_rating": 3.8706,
+        "unweighted_avg_of_movie_avgs": 3.6378,
+        "num_movies": 194,
+        "median_rating": 4.0,
+        "highest_rated_movie": {
+          "movieId": 25887,
+          "title": "Tales of Manhattan (1942)",
+          "rating_count": 1,
+          "avg_rating": 5.0
+        }
+      },
+      {
+        "decade": 1950,
+        "num_ratings": 1784,
+        "weighted_avg_rating": 3.845,
+        "unweighted_avg_of_movie_avgs": 3.5755,
+        "num_movies": 277,
+        "median_rating": 4.0,
+        "highest_rated_movie": {
+          "movieId": 3096,
+          "title": "My Man Godfrey (1957)",
+          "rating_count": 1,
+          "avg_rating": 5.0
+        }
+      },
+      {
+        "decade": 1960,
+        "num_ratings": 2858,
+        "weighted_avg_rating": 3.8081,
+        "unweighted_avg_of_movie_avgs": 3.5344,
+        "num_movies": 399,
+        "median_rating": 4.0,
+        "highest_rated_movie": {
+          "movieId": 95843,
+          "title": "Goodbye Charlie (1964)",
+          "rating_count": 1,
+          "avg_rating": 5.0
+        }
+      },
+      {
+        "decade": 1970,
+        "num_ratings": 4995,
+        "weighted_avg_rating": 3.7757,
+        "unweighted_avg_of_movie_avgs": 3.4935,
+        "num_movies": 498,
+        "median_rating": 4.0,
+        "highest_rated_movie": {
+          "movieId": 3473,
+          "title": "Jonah Who Will Be 25 in the Year 2000 (Jonas qui aura 25 ans en l'an 2000) (1976)",
+          "rating_count": 2,
+          "avg_rating": 5.0
+        }
+      },
+      {
+        "decade": 1980,
+        "num_ratings": 12912,
+        "weighted_avg_rating": 3.5184,
+        "unweighted_avg_of_movie_avgs": 3.17,
+        "num_movies": 1175,
+        "median_rating": 3.5,
+        "highest_rated_movie": {
+          "movieId": 6818,
+          "title": "Come and See (Idi i smotri) (1985)",
+          "rating_count": 2,
+          "avg_rating": 5.0
+        }
+      },
+      {
+        "decade": 1990,
+        "num_ratings": 37087,
+        "weighted_avg_rating": 3.4346,
+        "unweighted_avg_of_movie_avgs": 3.1555,
+        "num_movies": 2209,
+        "median_rating": 3.5,
+        "highest_rated_movie": {
+          "movieId": 1151,
+          "title": "Lesson Faust (1994)",
+          "rating_count": 2,
+          "avg_rating": 5.0
+        }
+      },
+      {
+        "decade": 2000,
+        "num_ratings": 29766,
+        "weighted_avg_rating": 3.4657,
+        "unweighted_avg_of_movie_avgs": 3.2605,
+        "num_movies": 2848,
+        "median_rating": 3.5,
+        "highest_rated_movie": {
+          "movieId": 78836,
+          "title": "Enter the Void (2009)",
+          "rating_count": 2,
+          "avg_rating": 5.0
+        }
+      },
+      {
+        "decade": 2010,
+        "num_ratings": 9487,
+        "weighted_avg_rating": 3.4888,
+        "unweighted_avg_of_movie_avgs": 3.2123,
+        "num_movies": 1930,
+        "median_rating": 3.5,
+        "highest_rated_movie": {
+          "movieId": 131724,
+          "title": "The Jinx: The Life and Deaths of Robert Durst (2015)",
+          "rating_count": 1,
+          "avg_rating": 5.0
+        }
+      }
+    ],
+    "primary_aggregation": "rating-weighted average (sum of ratings / count of ratings)",
+    "secondary_aggregation": "unweighted mean of per-movie average ratings"
+  },
+  "dataset_summary": {
+    "num_ratings": 100836,
+    "num_users": 610,
+    "num_movies": 9742,
+    "num_movies_rated": 9724,
+    "num_movies_unrated": 18,
+    "num_tags": 3683,
+    "rating_range": [
+      0.5,
+      5.0
+    ],
+    "validation_date": "2026-12-14",
+    "source": "MovieLens Latest Small (ml-latest-small)"
+  },
+  "ratings_by_year": [
     {
       "year": 1996,
       "num_ratings": 6040,
@@ -360,68 +1014,6 @@
       "year": 2018,
       "num_ratings": 6418,
       "avg_rating": 3.3891
-    }
-  ],
-  "q5_dataset_summary": {
-    "num_ratings": 100836,
-    "num_users": 610,
-    "num_movies": 9742,
-    "num_movies_rated": 9724,
-    "rating_range": [
-      0.5,
-      5.0
-    ]
-  },
-  "q6_top_cooccurrence_pairs": [
-    {
-      "movieA": "318",
-      "movieB": "356",
-      "count": 168
-    },
-    {
-      "movieA": "296",
-      "movieB": "318",
-      "count": 158
-    },
-    {
-      "movieA": "296",
-      "movieB": "593",
-      "count": 152
-    },
-    {
-      "movieA": "260",
-      "movieB": "1196",
-      "count": 144
-    },
-    {
-      "movieA": "318",
-      "movieB": "593",
-      "count": 140
-    },
-    {
-      "movieA": "296",
-      "movieB": "356",
-      "count": 136
-    },
-    {
-      "movieA": "318",
-      "movieB": "527",
-      "count": 129
-    },
-    {
-      "movieA": "356",
-      "movieB": "593",
-      "count": 128
-    },
-    {
-      "movieA": "296",
-      "movieB": "2571",
-      "count": 127
-    },
-    {
-      "movieA": "260",
-      "movieB": "1210",
-      "count": 126
     }
   ]
 }
