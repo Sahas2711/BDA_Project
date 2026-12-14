@@ -7,7 +7,8 @@ DROP TABLE IF EXISTS hive_decade_trends;
 CREATE TABLE hive_decade_trends (
     decade INT,
     num_ratings BIGINT,
-    avg_rating DOUBLE,
+    weighted_avg_rating DOUBLE,
+    unweighted_avg_rating DOUBLE,
     num_movies BIGINT
 )
 STORED AS TEXTFILE;
@@ -26,7 +27,8 @@ INSERT OVERWRITE TABLE hive_decade_trends
 SELECT
     FLOOR(ms.release_year / 10) * 10 AS decade,
     SUM(ms.num_ratings) AS num_ratings,
-    AVG(ms.avg_rating) AS avg_rating,
+    SUM(ms.num_ratings * ms.avg_rating) / SUM(ms.num_ratings) AS weighted_avg_rating,
+    AVG(ms.avg_rating) AS unweighted_avg_rating,
     COUNT(DISTINCT ms.movieId) AS num_movies
 FROM movie_stats ms
 WHERE ms.release_year IS NOT NULL
